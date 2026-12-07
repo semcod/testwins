@@ -4,6 +4,7 @@ import asyncio
 import json
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 from .config import load, MATRICES
 from .util import atomic_json
 
@@ -13,9 +14,10 @@ def parser() -> argparse.ArgumentParser:
     from . import __version__
     p.add_argument('--version',action='version',version='testwins '+__version__)
     sub=p.add_subparsers(dest='command',required=True)
-    r=sub.add_parser('run');r.add_argument('--config',type=Path,default=Path('configs/audit.yaml'))
+    r=sub.add_parser('run');r.add_argument('--config',type=Path,default=None)
     r.add_argument('--url');r.add_argument('--matrix',choices=MATRICES);r.add_argument('--output',type=Path,default=Path('artifacts'))
     r.add_argument('--headless',action='store_true',default=None);r.add_argument('--chromium-executable')
+    r.add_argument('--color-scheme',choices=('light','dark','no-preference'),default=None)
     r.add_argument('--no-axe',action='store_true',help='Explicitly remove axe checks from this audit scope')
     v=sub.add_parser('validate');v.add_argument('--config',type=Path,required=True)
     v=sub.add_parser('verify');v.add_argument('run',type=Path)
@@ -159,7 +161,18 @@ def main(argv: list[str] | None=None) -> int:
             print(json.dumps({'output':str(root),'executed':False,'review_required':True}));return 0
         if a.command=='run':
             from .runner import run
-            c=load(a.config,base_url=a.url,matrix=a.matrix,headless=a.headless)
+            cfg_path = a.config if a.config is not None else (None if a.url else Path('configs/audit.yaml'))
+            overrides={'matrix':a.matrix,'headless':a.headless,'color_scheme':a.color_scheme}
+            if a.url:
+                parts=urlsplit(a.url)
+                if not parts.scheme or not parts.netloc:
+                    overrides['base_url']=a.url
+                else:
+                    overrides['base_url']=f'{parts.scheme}://{parts.netloc}'
+                    target_path=(parts.path or '/')+(f'?{parts.query}' if parts.query else '')+(f'#{parts.fragment}' if parts.fragment else '')
+                    if a.config is None and target_path!='/':
+                        overrides['routes']=[{'id':'target','path':target_path}]
+            c=load(cfg_path,**overrides)
             if a.chromium_executable:c['executables']['chromium']=a.chromium_executable
             if a.no_axe:c['axe']['enabled']=False
             root=asyncio.run(run(c,a.output));r=json.loads((root/'report.json').read_text('utf-8'))

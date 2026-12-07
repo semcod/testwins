@@ -241,13 +241,38 @@ def detect(snapshot: dict, cfg: dict, device: dict) -> list[dict]:
 
 
 def from_axe(result: dict) -> list[dict]:
+    """Convert axe-core violations into Finding dicts with contrast measurements and bounding rects."""
     out=[]
     for violation in result.get("violations",[]):
+        vid = violation["id"]
         for n in violation.get("nodes",[]):
-            out.append(Finding("TW-AXE-"+violation["id"].upper(),violation.get("help",violation["id"]),
-                "Automatyczna reguła dostępności: "+violation["id"],
-                [str(s) for s in n.get("target",[])],[],
-                "high" if violation.get("impact") in ("serious","critical") else "normal",.98,
-                details={"axe_id":violation["id"],"impact":violation.get("impact"),
-                         "helpUrl":violation.get("helpUrl","")}).to_dict())
+            data = n.get("data") if isinstance(n.get("data"), dict) else {}
+            rect = n.get("rect")
+            rects = [rect] if isinstance(rect, dict) else []
+            if vid == "color-contrast" and "contrastRatio" in data:
+                msg = (
+                    f"Kontrast {data['contrastRatio']}:1 (wymagane {data.get('expectedContrastRatio', '4.5:1')}) "
+                    f"· fg={data.get('fgColor')} bg={data.get('bgColor')}"
+                )
+            elif n.get("failureSummary"):
+                msg = str(n["failureSummary"]).splitlines()[0][:200]
+            else:
+                msg = "Automatyczna reguła dostępności: " + vid
+            details = {"axe_id": vid, "impact": violation.get("impact"), "helpUrl": violation.get("helpUrl", "")}
+            if data:
+                details["data"] = {k: data[k] for k in ("fgColor", "bgColor", "contrastRatio", "expectedContrastRatio", "fontSize", "fontWeight") if k in data}
+                if not details["data"]:
+                    del details["data"]
+            if n.get("failureSummary"):
+                details["failureSummary"] = str(n["failureSummary"])[:400]
+            out.append(Finding(
+                "TW-AXE-" + vid.upper(),
+                violation.get("help", vid),
+                msg,
+                [str(s) for s in n.get("target",[])],
+                rects,
+                "high" if violation.get("impact") in ("serious","critical") else "normal",
+                .98,
+                details=details,
+            ).to_dict())
     return out
