@@ -349,7 +349,12 @@ async def run(cfg: dict, output: Path) -> Path:
                         await settle(page,cfg)
                     await page.goto(urljoin(cfg["base_url"],scene["path"]),wait_until="domcontentloaded")
                     if cfg["capture"]["freeze_animations"]:
-                        await page.add_style_tag(content="*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important;scroll-behavior:auto!important}")
+                        try:
+                            await page.add_style_tag(content="*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important;scroll-behavior:auto!important}")
+                        except Exception as exc:
+                            if "content security policy" not in str(exc).lower():
+                                raise
+                            await page.emulate_media(reduced_motion="reduce")
                         await page.evaluate("() => { if(!window.__tw_instant){window.__tw_instant=true;const orig=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(a){if(a&&typeof a==='object'&&a.behavior==='smooth')a=Object.assign({},a,{behavior:'instant'});return orig.call(this,a);};} }")
                     await capture(page,cdp,bname,dname,device,version,transport,scene["id"]+"--initial",repeat,frame_ids=scene.get('frames',[]))
                     cell["observed_scenes"]+=1
