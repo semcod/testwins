@@ -229,8 +229,10 @@
         let ownClip={...clip};
         const border={x:r.x+el.clientLeft,y:r.y+el.clientTop,width:el.clientWidth,height:el.clientHeight};
         const clipX=['hidden','clip'].includes(cs.overflowX),clipY=['hidden','clip'].includes(cs.overflowY);
-        if(clipX){const v=intersect(ownClip,{x:border.x,y:ownClip.y,width:border.width,height:ownClip.height});ownClip.x=v.x;ownClip.width=v.width;}
-        if(clipY){const v=intersect(ownClip,{x:ownClip.x,y:border.y,width:ownClip.width,height:border.height});ownClip.y=v.y;ownClip.height=v.height;}
+        const maskX=clipX||(cs.display!=='inline'&&['scroll','auto'].includes(cs.overflowX));
+        const maskY=clipY||(cs.display!=='inline'&&['scroll','auto'].includes(cs.overflowY));
+        if(maskX){const v=intersect(ownClip,{x:border.x,y:ownClip.y,width:border.width,height:ownClip.height});ownClip.x=v.x;ownClip.width=v.width;}
+        if(maskY){const v=intersect(ownClip,{x:ownClip.x,y:border.y,width:ownClip.width,height:border.height});ownClip.y=v.y;ownClip.height=v.height;}
         for(const tr of range.getClientRects()){
           if(texts.length>=opts.max_text_rects){truncated=true;break;}
           const rr=rect(tr),vr=intersect(rr,ownClip);
