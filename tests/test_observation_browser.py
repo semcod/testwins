@@ -127,3 +127,41 @@ def test_live_scanner_uses_the_same_stability_assessment(tmp_path, moving):
         finally:
             await scanner.close()
     asyncio.run(task())
+
+
+def test_freeze_animations_falls_back_gracefully_under_strict_csp(tmp_path):
+    import functools
+    import http.server
+    import socketserver
+    import threading
+
+    class CspHandler(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def do_GET(self):
+            body = b'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CSP</title></head><body><main><h1>Strict CSP</h1><p>Visible high-contrast text.</p></main></body></html>'
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Security-Policy', "default-src 'self'; style-src 'nonce-twtest'")
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    srv = socketserver.TCPServer(('127.0.0.1', 0), CspHandler)
+    port = srv.server_address[1]
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    try:
+        cfg = config()
+        cfg['base_url'] = f'http://127.0.0.1:{port}'
+        cfg['capture']['freeze_animations'] = True
+        root = asyncio.run(run(cfg, tmp_path))
+        verify_run(root)
+        report = json.loads((root / 'report.json').read_text())
+        assert report['coverage']['state'] == 'complete'
+        assert report['coverage']['observed_cells'] == 1
+        assert report['summary']['confirmed'] == 0
+    finally:
+        srv.shutdown()
+        srv.server_close()
