@@ -90,3 +90,22 @@ def test_direct_text_inside_scrollable_pre_in_overflow_hidden_pane_is_not_clippe
     </div>''')
     snapshot = page.evaluate(COLLECTOR, OPTIONS)
     assert not [f for f in findings(snapshot) if f['rule'] == 'TW-TEXT-CLIPPED']
+
+
+def test_direct_text_inside_scrollable_box_does_not_overlap_adjacent_sibling(page):
+    long_cmd = "lockerless import --from browser --category llm,dns,domains --dry-run --base https://lockerless.com"
+    lines = "\n".join(f"log-line-{i:02d}: rendered command output" for i in range(25))
+    page.set_content(f'''<div style="width:420px;display:grid;grid-template-columns:180px auto;gap:12px;align-items:center">
+      <code id="cmd" style="display:block;overflow-x:auto;white-space:nowrap;font-family:monospace">{long_cmd}</code>
+      <button id="copy" type="button">Kopiuj</button>
+    </div>
+    <pre id="log" style="height:40px;overflow-y:auto;margin:0">{lines}</pre>
+    <p id="below" style="margin:8px 0 0">Below footer</p>''')
+    snapshot = page.evaluate(COLLECTOR, OPTIONS)
+    detected = findings(snapshot)
+    assert not [f for f in detected if f['rule'] in ('TW-TEXT-OVERLAP', 'TW-TEXT-CLIPPED')]
+    cmd_node = next(n for n in snapshot['nodes'] if n['selector'] == '#cmd')
+    cmd_texts = [t for t in snapshot['texts'] if t['selector'] == '#cmd']
+    assert cmd_texts
+    for t in cmd_texts:
+        assert t['visibleRect']['x'] + t['visibleRect']['width'] <= cmd_node['rect']['x'] + cmd_node['rect']['width'] + 0.5
