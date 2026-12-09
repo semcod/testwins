@@ -1,10 +1,13 @@
 from pathlib import Path
 import json
 from .events import verify as verify_events
+from .reports import ReportManifestV1
 from .util import confined, file_digest
 
 def verify_run(root: Path) -> dict:
     manifest=json.loads((root/'manifest.json').read_text('utf-8'))
+    # Shape is checked by the typed model; the authority boundary stays explicit here.
+    ReportManifestV1.from_dict(manifest)
     if manifest.get('schema')!='testwins.report-manifest/v1' or manifest.get('authority')!='none':
         raise ValueError('Unsupported manifest or invalid authority')
     if file_digest(root/'report.json')!=manifest['report_sha256']:raise ValueError('Report digest mismatch')

@@ -16,7 +16,9 @@ def plan_checks(cfg: dict, scenes: list[dict], cells: list[str]) -> list[dict]:
             for scene in scenes for step in scene.get('steps',[])]
 
 
-def evaluate(report: dict) -> dict:
+def evaluate(report: Any) -> dict:
+    """Accept a typed model or a dictionary; a typed report never bypasses a check."""
+    if hasattr(report,'to_dict'):report=report.to_dict()
     incomplete=[];failures=[]
     if report.get('schema')!='testwins.report/v1':incomplete.append('unsupported_report_schema')
     checks=report.get('checks',[]);plan=report.get('check_plan')
