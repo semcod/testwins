@@ -27,6 +27,16 @@ def evaluate(report: Any) -> dict:
         declared=revision.get('revision')
         if not isinstance(declared,str) or not declared.strip():
             incomplete.append('app_revision_unbound')
+    # A declared business result must be observed; an expected value must match.
+    # A mismatch is failed evidence (the outcome is wrong), not incomplete evidence.
+    business=report.get('business_result') or {}
+    if isinstance(business,dict):
+        state=business.get('status')
+        if business.get('required') is True and state in ('missing','conflict','skipped',None):
+            incomplete.append('business_result_'+str(state or 'missing'))
+        if any(isinstance(row,dict) and row.get('matched') is False
+               for row in business.get('fields') or []):
+            failures.append('business_result_mismatch')
     checks=report.get('checks',[]);plan=report.get('check_plan')
     counts=Counter(c.get('status') for c in checks)
     if not isinstance(plan,list):

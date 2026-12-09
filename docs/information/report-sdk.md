@@ -48,7 +48,10 @@ kontrakty, które im towarzyszą: bramkę i manifest dowodów.
 | `testwins.gate/v1` | `GateV1` | `schemas/gate.v1.schema.json` |
 | `testwins.report-manifest/v1` | `ReportManifestV1` | `schemas/report-manifest.v1.schema.json` |
 
-Poza zakresem pozostaje eksport rezultatu biznesowego (TW-082-03).
+Eksport rezultatu biznesowego jest już częścią kontraktu: `business_result`
+(`BusinessResultV1`) niesie zaobserwowane wartości, ich `sha256` i `digest`
+całego zbioru, a `missing`/`conflict`/`mismatch` są stanami jawnymi — patrz
+[konfiguracja](../CONFIGURATION.md#rezultat-biznesowy).
 
 Rewizja badanej aplikacji jest już częścią kontraktu: `app_revision`
 (`AppRevisionV1`) niesie `revision`, `kind` i `required` w raporcie i
@@ -106,8 +109,8 @@ schematu nie dowodzi poprawności aplikacji.
 <!-- docs:section next_actions -->
 ## Następne kroki
 
-Dodać rezultat biznesowy (TW-082-03), a następnie wspólny scenariusz
-WEB/CLI/API (TW-082-04), który pozwoli konsumentowi zestawić raporty różnych
-interfejsów dla jednej zadeklarowanej rewizji. Rewizja jest dziś deklaracją;
-dowód, że cel serwuje właśnie tę wersję, wymaga osobnego kontraktu digestów
-serwowanych zasobów i nie jest tu twierdzony.
+Dodać wspólny scenariusz WEB/CLI/API (TW-082-04), który pozwoli konsumentowi
+zestawić raporty różnych interfejsów dla jednej zadeklarowanej rewizji.
+Rewizja pozostaje deklaracją; dowód, że cel serwuje właśnie tę wersję, wymaga
+osobnego kontraktu digestów serwowanych zasobów i nie jest tu twierdzony.
+Ekstrakcja rezultatu z kontraktów API (JSON pointer) jest osobnym rozszerzeniem.

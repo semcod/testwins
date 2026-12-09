@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "ticketId": "ticket-026",
+  "title": "Export the observed business result (TW-082-03)",
+  "owner": "cline",
+  "workstream": "integration",
+  "status": "IN_PROGRESS",
+  "phase": "EDIT",
+  "externalId": "TW-082-03",
+  "baseBranch": "ticket/025-app-revision-binding",
+  "allowedPaths": [
+    "project/ticket-026/**",
+    "testwins/business.py",
+    "testwins/config.py",
+    "testwins/reporting.py",
+    "testwins/gate.py",
+    "testwins/reports.py",
+    "testwins/schemas/**",
+    "tests/test_business_result.py",
+    "docs/CONFIGURATION.md",
+    "docs/information/report-sdk.md"
+  ]
+}

@@ -317,6 +317,34 @@ class FindingV1(NestedModel):
 
 
 @dataclass
+class BusinessFieldV1(NestedModel):
+    """One declared business value observed in the collected evidence."""
+
+    schema_id: ClassVar[str] = REPORT
+    id: str
+    selector: str
+    status: str
+    stage: str | None = None
+    value: str | None = None
+    sha256: str | None = None
+    matched: bool | None = None
+    observed: Mapping[str, Any] = field(default_factory=dict, repr=False)
+    unknown: Mapping[str, Any] = field(default_factory=dict, repr=False)
+
+
+@dataclass
+class BusinessResultV1(NestedModel):
+    """Exported business outcome; absence and disagreement are explicit states."""
+
+    schema_id: ClassVar[str] = REPORT
+    required: bool = False
+    status: str = 'skipped'
+    digest: str | None = None
+    fields: tuple[BusinessFieldV1, ...] = ()
+    unknown: Mapping[str, Any] = field(default_factory=dict, repr=False)
+
+
+@dataclass
 class ReportV1(ReportModel):
     schema_id: ClassVar[str] = REPORT
     schema: str
@@ -334,6 +362,7 @@ class ReportV1(ReportModel):
     observation_stability: Mapping[str, Any] = field(default_factory=dict, repr=False)
     ux_strategy: Any = None
     app_revision: AppRevisionV1 | None = None
+    business_result: BusinessResultV1 | None = None
     cell_plan: tuple[str, ...] = ()
     check_plan: tuple[Mapping[str, Any], ...] = ()
     cells: tuple[CellV1, ...] = ()
@@ -437,6 +466,7 @@ class ReportManifestV1(ReportModel):
     assessment: str | None = None
     gate: GateV1 | None = None
     app_revision: AppRevisionV1 | None = None
+    business_result: BusinessResultV1 | None = None
     evidence: tuple[ManifestEvidenceV1, ...] = ()
     wellmanifest_logs: Mapping[str, Any] = field(default_factory=dict, repr=False)
     wellmanifest_docs: Mapping[str, Any] = field(default_factory=dict, repr=False)

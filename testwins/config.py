@@ -28,6 +28,7 @@ DEFAULT = {
     "color_scheme": "light", "headless": False, "sandbox": False,
     "executables": {}, "cdp_endpoints": {},
     "app_revision": {"revision": None, "kind": "declared", "required": False},
+    "business_result": {"required": False, "fields": []},
     "sessions": {}, "default_session": None,
     "downloads": {"enabled": False, "max_bytes": 10485760, "retain": False},
     "performance": {"enabled": False, "required": True, "budgets": {}},
@@ -104,6 +105,9 @@ def validate(cfg: dict) -> dict:
         raise ValueError("mask_selectors must be a list of CSS selectors")
     from .contracts import validate_extensions, validate_expectation
     validate_extensions(cfg)
+    closed(cfg["business_result"], set(DEFAULT["business_result"]), "business_result")
+    from .business import validate_business_result
+    validate_business_result(cfg)
     ids = set()
     for kind in ("routes", "journeys"):
         if not isinstance(cfg[kind], list): raise ValueError(f"{kind} must be a list")

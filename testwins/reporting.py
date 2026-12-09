@@ -83,6 +83,8 @@ def finalize(root: Path, data: dict, cfg: dict) -> None:
          'scope': s['meta'].get('scope', {}), 'repeat': s['repeat'], 'stable': s['stable'],
          'evidence': s['data'], **o}
         for s in data['snapshots'] for o in s.get('sticky_regions', [])]
+    from .business import assess as assess_business
+    data["business_result"]=assess_business(root,data,cfg)
     data["gate"]=evaluate(data)
     data["limitations"]=[
         "Confirmed means a repeatable detector/explicit UI-contract violation, not proof of product intent or a guarantee of all defects.",
@@ -111,6 +113,7 @@ def finalize(root: Path, data: dict, cfg: dict) -> None:
         "report":"report.json","report_sha256":file_digest(root/"report.json"),"coverage":data["coverage"],
         "assessment":data["gate"]["status"],"gate":data["gate"],
         "app_revision":data.get("app_revision"),
+        "business_result":data.get("business_result"),
         "wellmanifest_logs":{"event_schema":"wellmanifest.logs/event/v1","upstream_contract":"0.5.0",
                               "upstream_conformance":"not_executed_here; run standards command with trusted upstream checkout"},
         "wellmanifest_docs":{"status":"unverified","reason":"Public repository returned 404; no conformity claim"},

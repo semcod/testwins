@@ -93,6 +93,28 @@ app_revision:
 
 `revision` to niepusty ciąg do 200 znaków drukowalnych ASCII, bez spacji na brzegach. To **deklaracja operatora**, nie dowód wdrożenia: Testwins nie sprawdza, czy wskazana rewizja jest tym, co serwuje cel. `required: true` bez `revision` jest odrzucane już przy walidacji konfiguracji, a raport z `required: true` i pustą rewizją dostaje powód `app_revision_unbound` i kod wyjścia 2.
 
+## Rezultat biznesowy
+
+Sekcja `business_result` eksportuje **zaobserwowaną wartość biznesową** (np. sumę faktury), a nie tylko to, że selektor istnieje. Wartość jest czytana z dowodu, który już powstał: `snapshot.json` zapisuje teksty elementów razem z selektorem, więc nie ma drugiego wejścia na stronę, wstrzykiwanego JavaScriptu ani uruchamiania aplikacji.
+
+```yaml
+business_result:
+  required: true
+  fields:
+    - id: suma
+      selector: '#faktura-suma'
+      stage: faktura--po-zapisie   # opcjonalnie: konkretny stan zamiast ostatniego
+      expect: 1 234,00 zł          # opcjonalnie: oczekiwana wartość
+```
+
+Zasady:
+
+- Porównywane są wyłącznie białe znaki: `"1 234,00 zł"`, `"1  234,00\n zł"` i `"1234,00 zł"` to różne wartości po normalizacji spacji, ale `"1 234,00 zł"` z inną liczbą spacji w tekście tej samej wartości jest równa.
+- `complete` — jedna wartość z powtarzalnych obserwacji; `mismatch` — wartość różni się od `expect` (bramka: **failed**); `missing` — selektora nie ma w dowodzie (bramka przy `required: true`: **incomplete**); `conflict` — komórki lub jeden selektor dały różne wartości, Testwins nie wybiera zwycięzcy.
+- Wartość dłuższa niż zebrany tekst jest obcinana przez kolektor (**160** znaków w `texts`, **240** w `content_blocks`); digest dotyczy tekstu obciętego. Dla kwot i identyfikatorów to nie przeszkadza, dla długich opisów trzeba osobnego kontraktu.
+- Każde pole ma `sha256` wartości, a cały zbiór `digest`, więc odbiorca dowodu może porównać rezultat między przebiegami bez czytania ekranów.
+- Brak sekcji nie zmienia werdyktu istniejących raportów; `required: true` bez zadeklarowanych pól jest odrzucane przy walidacji.
+
 ## Scenariusze
 
 Działania: `click`, `fill`, `press`, `hover`, `check`, `select`, `assert`. Zmieniające stan działania wymagają `allow_mutation: true`. Nie ma akcji wykonującej shell, pobierającej pliki aplikacji ani wykonującej dowolny kod JavaScript.
