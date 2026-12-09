@@ -56,7 +56,7 @@ Poza zakresem pozostają: powiązanie dowodu z rewizją badanej aplikacji
 
 - `testwins/reports.py` — modele, `parse`, generator schematów.
 - `testwins/schemas/*.schema.json` — dokumenty generowane z modeli i wersjonowane.
-- `tests/test_reports.py` — 32 testy: round-trip, odrzucenie obcego dialektu,
+- `tests/test_reports.py` — 33 testy: round-trip, odrzucenie obcego dialektu,
   brak cichej konwerscji typów, zgodność schematów z modelami, równoważność
   werdyktu `gate.evaluate` dla modelu i słownika.
 - `project/ticket-024/` — zakres i kryteria akceptacji ticketu.
