@@ -191,3 +191,26 @@ def test_every_dialect_has_a_model_and_a_schema_file():
     assert sorted(reports.MODELS) == sorted([schema_id for schema_id, _ in PAYLOADS] + [reports.GATE])
     assert sorted(reports.schema_documents()) == sorted(
         f'{reports.FILENAMES[schema_id]}.schema.json' for schema_id in reports.MODELS)
+
+
+def test_real_producer_output_round_trips(tmp_path):
+    """The models must accept what `reporting.finalize` actually writes."""
+    from testwins.config import load
+    from testwins.reporting import finalize
+
+    payload = report_payload()
+    for produced_only in ('gate', 'coverage', 'summary'):
+        payload.pop(produced_only)
+    payload['occurrences'] = []
+    finalize(tmp_path, payload, load())
+
+    produced = json.loads((tmp_path/'report.json').read_text('utf-8'))
+    model = reports.parse(reports.REPORT, produced)
+    assert model.to_dict() == produced
+    assert model.gate.status == produced['gate']['status']
+    assert evaluate(model) == produced['gate']
+
+    manifest = json.loads((tmp_path/'manifest.json').read_text('utf-8'))
+    assert reports.parse(reports.MANIFEST, manifest).to_dict() == manifest
+    document = json.loads((reports.SCHEMA_ROOT/'report.v1.schema.json').read_text('utf-8'))
+    jsonschema.validate(produced, document)
