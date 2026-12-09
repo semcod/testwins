@@ -3,6 +3,7 @@
 - [Testy C2004 lokalnie i na DisplayNet](analysis/c2004-displaynet-tests.md)
 
 - [Publiczny typowany SDK raportów Testwins](information/report-sdk.md)
+- [Wspólny scenariusz WEB/CLI/API](information/shared-scenario.md)
 - [Strategie UX, reakcje interfejsu i naprawy z subllm](information/ux-strategies.md)
 - [Konfiguracja](CONFIGURATION.md)
 - [Architektura](ARCHITECTURE.md)

@@ -40,6 +40,11 @@ def parser() -> argparse.ArgumentParser:
     g.add_argument('--ready-selector',required=True);g.add_argument('--timeout-ms',type=int,default=120000)
 
     i=sub.add_parser('init');i.add_argument('directory',type=Path);i.add_argument('--profile',choices=['minimal','clonerd'],default='minimal')
+    s=sub.add_parser('shared-scenario',help='One declared scenario compiled to WEB, CLI and API contracts')
+    s.add_argument('action',choices=('validate','compile'))
+    s.add_argument('--scenario',type=Path,required=True)
+    s.add_argument('--output',type=Path,default=Path('artifacts/shared-scenario'))
+    s.add_argument('--base-url',default='http://sut:8080')
     for command in ('task','scenario','suite'):
         t=sub.add_parser(command)
         if command=='scenario':
@@ -76,6 +81,9 @@ def main(argv: list[str] | None=None) -> int:
         if a.command=='tui':
             from .tui_cli import dispatch_tui
             return dispatch_tui(a)
+        if a.command=='shared-scenario':
+            from .shared_scenario import dispatch
+            return dispatch(a)
         if a.command=='strategies':
             from .ux import catalog
             print(json.dumps(catalog(), ensure_ascii=False, indent=2));return 0
