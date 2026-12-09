@@ -25,25 +25,19 @@
 
 # Publiczny typowany SDK raportów Testwins
 
-<!-- docs:section question -->
-## Po co osobny kontrakt raportu
+<!-- docs:section purpose -->
+## Cel
 
-Konsument raportów Testwins musiał dotąd czytać słowniki i importować moduły
-wewnętrzne (`testwins.config`, `testwins.runner`, `testwins.verification`).
-`testwins.reports` daje jeden typowany punkt wejścia dla czterech dialektów,
-które Testwins już zapisuje, i nie zmienia żadnego producenta.
+Jeden typowany punkt wejścia do raportów Testwins, żeby konsument nie czytał
+słowników i nie importował modułów wewnętrznych (`testwins.config`,
+`testwins.runner`, `testwins.verification`). Zmiana jest addytywna: żaden
+producent raportu nie musiał się zmienić.
 
-<!-- docs:section facts -->
-## Powierzchnia publiczna
+<!-- docs:section scope -->
+## Zakres
 
-```python
-from testwins import reports
-
-model = reports.parse(reports.REPORT, payload)   # ReportV1
-model.gate.exit_code                             # 0, 1 lub 2
-model.coverage.incomplete_cells                  # typowane, nie dict
-payload == model.to_dict()                       # True
-```
+Obejmuje cztery dialekty raportu już zapisywane przez Testwins oraz dwa
+kontrakty, które im towarzyszą: bramkę i manifest dowodów.
 
 | Dialekt | Model | Schemat |
 |---|---|---|
@@ -54,31 +48,59 @@ payload == model.to_dict()                       # True
 | `testwins.gate/v1` | `GateV1` | `schemas/gate.v1.schema.json` |
 | `testwins.report-manifest/v1` | `ReportManifestV1` | `schemas/report-manifest.v1.schema.json` |
 
-Trzy zasady, które trzeba znać przed użyciem:
+Poza zakresem pozostają: powiązanie dowodu z rewizją badanej aplikacji
+(TW-082-02) i eksport rezultatu biznesowego (TW-082-03).
+
+<!-- docs:section evidence -->
+## Dowody
+
+- `testwins/reports.py` — modele, `parse`, generator schematów.
+- `testwins/schemas/*.schema.json` — dokumenty generowane z modeli i wersjonowane.
+- `tests/test_reports.py` — 32 testy: round-trip, odrzucenie obcego dialektu,
+  brak cichej konwerscji typów, zgodność schematów z modelami, równoważność
+  werdyktu `gate.evaluate` dla modelu i słownika.
+- `project/ticket-024/` — zakres i kryteria akceptacji ticketu.
+- Wynik `python3 -m pytest -q -m 'not browser'`: 387 passed, 117 deselected.
+
+<!-- docs:section content -->
+## Użycie i zasady
+
+```python
+from testwins import reports
+
+model = reports.parse(reports.REPORT, payload)   # ReportV1
+model.gate.exit_code                             # 0, 1 lub 2
+model.coverage.incomplete_cells                  # typowane, nie dict
+payload == model.to_dict()                       # True
+```
 
 1. **Model nie weryfikuje.** Hash, manifest i łańcuch zdarzeń sprawdza
-   `testwins verify`, akceptację `testwins gate`. Model tylko ustala kształt.
-   Obcy dialekt przekazany do `gate.evaluate` nadal kończy się
-   `unsupported_report_schema`, a nie przejściem.
+   `testwins verify`, akceptację `testwins gate`. Obcy dialekt przekazany do
+   `gate.evaluate` nadal kończy się `unsupported_report_schema`.
 2. **Model nie gubi danych.** Klucze, których model nie nazywa, trafiają do
-   `unknown` i wracają w `to_dict()`. Dlatego `from_dict(p).to_dict() == p`,
-   a nowe pole producenta nie wymaga natychmiastowej zmiany modelu.
+   `unknown` i wracają w `to_dict()`, więc nowe pole producenta nie wymaga
+   natychmiastowej zmiany modelu.
 3. **Schemat jest generowany z modelu.** `python -m testwins.reports` przepisuje
-   `testwins/schemas/*.json`; test `test_committed_schemas_match_the_models`
-   wykrywa rozjazd, więc plik i model nie mogą opisywać różnych kontraktów.
+   `testwins/schemas/*.json`, a test zgodności wykrywa rozjazd.
+4. **Modele zagnieżdżone** (`CellV1`, `CheckV1`, `FindingV1`, `CoverageV1`,
+   `SummaryV1`, `GateV1`, `ApiCheckV1`, `TuiFindingV1`, `ManifestEvidenceV1`)
+   nie mają własnego klucza `schema`, bo są fragmentami raportu nadrzędnego.
 
-Schematy są w dystrybucji (`schemas/*.json` w wheelu), mają
+Schematy trafiają do koła jako `testwins/schemas/*.json`, mają
 `additionalProperties: true` i stałą `schema`, więc walidacja w innym języku
-nie wymaga Pythona. Modele zagnieżdżone (`CellV1`, `CheckV1`, `FindingV1`,
-`CoverageV1`, `SummaryV1`, `GateV1`, `ApiCheckV1`, `TuiFindingV1`,
-`ManifestEvidenceV1`) nie mają własnego klucza `schema`, bo są fragmentami
-raportu nadrzędnego.
+nie wymaga Pythona.
 
 <!-- docs:section limitations -->
-## Ograniczenia i następne kroki
+## Ograniczenia
 
-Raport nadal nie wiąże dowodu z rewizją badanej aplikacji (TW-082-02) i nie
-eksportuje rezultatu biznesowego (TW-082-03); oba pola są osobnymi ticketami i
-nie mogą być udawane w modelu. `snapshots`, `overlay_observations` i
-`sticky_observations` pozostają przekazywane bez zmian, dopóki nie powstaną ich
-własne kontrakty. Model nie jest podpisem ani gwarancją autorstwa.
+`snapshots`, `overlay_observations` i `sticky_observations` są przekazywane bez
+zmian, dopóki nie powstaną ich własne kontrakty. Model nie jest podpisem,
+nie potwierdza autorstwa i nie zastępuje weryfikacji integralności. Zgodność
+schematu nie dowodzi poprawności aplikacji.
+
+<!-- docs:section next_actions -->
+## Następne kroki
+
+Dodać pole tożsamości badanej aplikacji (TW-082-02) i rezultat biznesowy
+(TW-082-03), a następnie wspólny scenariusz WEB/CLI/API (TW-082-04), który
+pozwoli konsumentowi zestawić raporty różnych interfejsów dla jednej rewizji.
