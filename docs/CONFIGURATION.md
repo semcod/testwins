@@ -80,6 +80,19 @@ sandbox: false
 
 `headless: false` jest potrzebne do obserwowania sesji w noVNC. Domyślne `sandbox: false` dotyczy Chromium i jest kompromisem kompatybilności dla zaufanej, lokalnie przygotowanej aplikacji. Nie oznacza bezpiecznego uruchamiania wrogich stron; zobacz SECURITY.md.
 
+## Rewizja badanej aplikacji
+
+Sekcja `app_revision` wiąże raport z deklarowaną wersją aplikacji, a nie tylko z nazwą projektu. Wartość trafia bez zmian do `report.json` i `manifest.json`, więc odbiorca dowodu wie, której wersji dotyczy.
+
+```yaml
+app_revision:
+  revision: 9f2c1ab        # commit, build ID, tag obrazu albo nazwa wydania
+  kind: git                # git | build | image | assets | declared
+  required: true           # brak rewizji = bramka incomplete, nigdy pass
+```
+
+`revision` to niepusty ciąg do 200 znaków drukowalnych ASCII, bez spacji na brzegach. To **deklaracja operatora**, nie dowód wdrożenia: Testwins nie sprawdza, czy wskazana rewizja jest tym, co serwuje cel. `required: true` bez `revision` jest odrzucane już przy walidacji konfiguracji, a raport z `required: true` i pustą rewizją dostaje powód `app_revision_unbound` i kod wyjścia 2.
+
 ## Scenariusze
 
 Działania: `click`, `fill`, `press`, `hover`, `check`, `select`, `assert`. Zmieniające stan działania wymagają `allow_mutation: true`. Nie ma akcji wykonującej shell, pobierającej pliki aplikacji ani wykonującej dowolny kod JavaScript.

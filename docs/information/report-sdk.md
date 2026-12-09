@@ -48,8 +48,13 @@ kontrakty, które im towarzyszą: bramkę i manifest dowodów.
 | `testwins.gate/v1` | `GateV1` | `schemas/gate.v1.schema.json` |
 | `testwins.report-manifest/v1` | `ReportManifestV1` | `schemas/report-manifest.v1.schema.json` |
 
-Poza zakresem pozostają: powiązanie dowodu z rewizją badanej aplikacji
-(TW-082-02) i eksport rezultatu biznesowego (TW-082-03).
+Poza zakresem pozostaje eksport rezultatu biznesowego (TW-082-03).
+
+Rewizja badanej aplikacji jest już częścią kontraktu: `app_revision`
+(`AppRevisionV1`) niesie `revision`, `kind` i `required` w raporcie i
+manifeście. To deklaracja operatora — patrz
+[konfiguracja](../CONFIGURATION.md#rewizja-badanej-aplikacji) — nie dowód
+wdrożenia.
 
 <!-- docs:section evidence -->
 ## Dowody
@@ -80,8 +85,8 @@ payload == model.to_dict()                       # True
 2. **Model nie gubi danych.** Klucze, których model nie nazywa, trafiają do
    `unknown` i wracają w `to_dict()`, więc nowe pole producenta nie wymaga
    natychmiastowej zmiany modelu.
-3. **Schemat jest generowany z modelu.** `python -m testwins.reports` przepisuje
-   `testwins/schemas/*.json`, a test zgodności wykrywa rozjazd.
+3. **Schemat jest generowany z modelu.** `python tools/report_schemas.py`
+   przepisuje `testwins/schemas/*.json`, a test zgodności wykrywa rozjazd.
 4. **Modele zagnieżdżone** (`CellV1`, `CheckV1`, `FindingV1`, `CoverageV1`,
    `SummaryV1`, `GateV1`, `ApiCheckV1`, `TuiFindingV1`, `ManifestEvidenceV1`)
    nie mają własnego klucza `schema`, bo są fragmentami raportu nadrzędnego.
@@ -101,6 +106,8 @@ schematu nie dowodzi poprawności aplikacji.
 <!-- docs:section next_actions -->
 ## Następne kroki
 
-Dodać pole tożsamości badanej aplikacji (TW-082-02) i rezultat biznesowy
-(TW-082-03), a następnie wspólny scenariusz WEB/CLI/API (TW-082-04), który
-pozwoli konsumentowi zestawić raporty różnych interfejsów dla jednej rewizji.
+Dodać rezultat biznesowy (TW-082-03), a następnie wspólny scenariusz
+WEB/CLI/API (TW-082-04), który pozwoli konsumentowi zestawić raporty różnych
+interfejsów dla jednej zadeklarowanej rewizji. Rewizja jest dziś deklaracją;
+dowód, że cel serwuje właśnie tę wersję, wymaga osobnego kontraktu digestów
+serwowanych zasobów i nie jest tu twierdzony.

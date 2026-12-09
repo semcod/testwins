@@ -248,6 +248,17 @@ class SummaryV1(NestedModel):
 
 
 @dataclass
+class AppRevisionV1(NestedModel):
+    """Declared identity of the tested application; never proof of deployment."""
+
+    schema_id: ClassVar[str] = REPORT
+    revision: str | None = None
+    kind: str = 'declared'
+    required: bool = False
+    unknown: Mapping[str, Any] = field(default_factory=dict, repr=False)
+
+
+@dataclass
 class CellV1(NestedModel):
     schema_id: ClassVar[str] = REPORT
     id: str
@@ -322,6 +333,7 @@ class ReportV1(ReportModel):
     sticky_observations: tuple[Mapping[str, Any], ...] = ()
     observation_stability: Mapping[str, Any] = field(default_factory=dict, repr=False)
     ux_strategy: Any = None
+    app_revision: AppRevisionV1 | None = None
     cell_plan: tuple[str, ...] = ()
     check_plan: tuple[Mapping[str, Any], ...] = ()
     cells: tuple[CellV1, ...] = ()
@@ -424,6 +436,7 @@ class ReportManifestV1(ReportModel):
     coverage: CoverageV1 | None = None
     assessment: str | None = None
     gate: GateV1 | None = None
+    app_revision: AppRevisionV1 | None = None
     evidence: tuple[ManifestEvidenceV1, ...] = ()
     wellmanifest_logs: Mapping[str, Any] = field(default_factory=dict, repr=False)
     wellmanifest_docs: Mapping[str, Any] = field(default_factory=dict, repr=False)
@@ -502,7 +515,3 @@ def write_schemas(directory: Path | None = None) -> list[Path]:
         written.append(path)
     return written
 
-
-if __name__ == '__main__':
-    for written_path in write_schemas():
-        print(written_path)

@@ -110,6 +110,7 @@ def finalize(root: Path, data: dict, cfg: dict) -> None:
     atomic_json(root/"manifest.json",{"schema":"testwins.report-manifest/v1","authority":"none",
         "report":"report.json","report_sha256":file_digest(root/"report.json"),"coverage":data["coverage"],
         "assessment":data["gate"]["status"],"gate":data["gate"],
+        "app_revision":data.get("app_revision"),
         "wellmanifest_logs":{"event_schema":"wellmanifest.logs/event/v1","upstream_contract":"0.5.0",
                               "upstream_conformance":"not_executed_here; run standards command with trusted upstream checkout"},
         "wellmanifest_docs":{"status":"unverified","reason":"Public repository returned 404; no conformity claim"},

@@ -13,6 +13,8 @@ MATRICES = {
     "engines": ["chromium", "firefox", "webkit"],
     "chromium": ["chromium"],
 }
+# A declared identity, never proof that this revision is what the target serves.
+APP_REVISION_KINDS = ("git", "build", "image", "assets", "declared")
 DEVICES = {
     "desktop": {"width": 1440, "height": 900, "dpr": 1, "touch": False, "mobile": False},
     "tablet": {"width": 820, "height": 1180, "dpr": 2, "touch": True, "mobile": True},
@@ -25,6 +27,7 @@ DEFAULT = {
     "journeys": [], "allowed_origins": [], "locale": "pl-PL", "timezone": "Europe/Warsaw",
     "color_scheme": "light", "headless": False, "sandbox": False,
     "executables": {}, "cdp_endpoints": {},
+    "app_revision": {"revision": None, "kind": "declared", "required": False},
     "sessions": {}, "default_session": None,
     "downloads": {"enabled": False, "max_bytes": 10485760, "retain": False},
     "performance": {"enabled": False, "required": True, "budgets": {}},
@@ -75,6 +78,22 @@ def validate(cfg: dict) -> dict:
             if type(d[key]) is not bool: raise ValueError("device flags must be booleans")
     for key in ("capture", "rules", "axe", "baseline", "crawl", "downloads", "performance"):
         closed(cfg[key], set(DEFAULT[key]), key)
+    revision = cfg["app_revision"]
+    closed(revision, set(DEFAULT["app_revision"]), "app_revision")
+    if revision["kind"] not in APP_REVISION_KINDS:
+        raise ValueError("app_revision.kind must be one of " + ", ".join(APP_REVISION_KINDS))
+    if type(revision["required"]) is not bool:
+        raise ValueError("app_revision.required must be boolean")
+    value = revision["revision"]
+    if value is not None:
+        if not isinstance(value, str) or not value:
+            raise ValueError("app_revision.revision must be a non-empty string or null")
+        if len(value) > 200 or not all(32 <= ord(char) < 127 for char in value):
+            raise ValueError("app_revision.revision must be printable ASCII up to 200 characters")
+        if value != value.strip():
+            raise ValueError("app_revision.revision must not start or end with whitespace")
+    elif revision["required"]:
+        raise ValueError("app_revision.required needs a declared revision")
     c = cfg["capture"]
     for key, low, high in [("repeats",1,5),("scroll_tiles",1,20),("settle_ms",0,5000),
                            ("timeout_ms",100,60000),("max_elements",10,10000),

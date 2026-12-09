@@ -21,6 +21,12 @@ def evaluate(report: Any) -> dict:
     if hasattr(report,'to_dict'):report=report.to_dict()
     incomplete=[];failures=[]
     if report.get('schema')!='testwins.report/v1':incomplete.append('unsupported_report_schema')
+    # A required application revision must be present; absent is unbound, never a pass.
+    revision=report.get('app_revision') or {}
+    if isinstance(revision,dict) and revision.get('required') is True:
+        declared=revision.get('revision')
+        if not isinstance(declared,str) or not declared.strip():
+            incomplete.append('app_revision_unbound')
     checks=report.get('checks',[]);plan=report.get('check_plan')
     counts=Counter(c.get('status') for c in checks)
     if not isinstance(plan,list):

@@ -455,7 +455,8 @@ async def run(cfg: dict, output: Path) -> Path:
           "tool_version":__version__,"config_hash":config_hash,"matrix":cfg["matrix"],
           "environment":{"platform":platform.platform(),"playwright":importlib.metadata.version("playwright"),
                          "sandbox_enabled":cfg["sandbox"],"headless":cfg["headless"],"fixture_mode":__import__("os").environ.get("TW_VERIFICATION_FIXTURE","none")},
-          "ux_strategy":cfg.get("ux"),"cell_plan":cell_plan,"check_plan":check_plan,"cells":cells,"snapshots":snapshots,"occurrences":occurrences,"checks":checks,"run_gaps":run_gaps}
+          "ux_strategy":cfg.get("ux"),"app_revision":dict(cfg["app_revision"]),
+          "cell_plan":cell_plan,"check_plan":check_plan,"cells":cells,"snapshots":snapshots,"occurrences":occurrences,"checks":checks,"run_gaps":run_gaps}
     finalize(root,data,cfg)
     log.append("run_completed",input_hash=config_hash,evidence=["report.json","manifest.json","proposals.json"],
                outcome="SUCCEEDED" if data["gate"]["exit_code"]==0 else "FAILED",state="finished")
