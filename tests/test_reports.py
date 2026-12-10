@@ -187,7 +187,8 @@ def test_committed_schema_rejects_a_foreign_payload(schema_id, make):
 
 
 def test_every_dialect_has_a_model_and_a_schema_file():
-    declared = [schema_id for schema_id, _ in PAYLOADS] + [reports.GATE, reports.EVIDENCE]
+    declared = [schema_id for schema_id, _ in PAYLOADS] + [
+        reports.GATE, reports.EVIDENCE, reports.VUI_TRANSCRIPT, reports.VUI_REPORT]
     assert sorted(reports.MODELS) == sorted(declared)
     assert sorted(reports.schema_documents()) == sorted(
         f'{reports.FILENAMES[schema_id]}.schema.json' for schema_id in reports.MODELS)

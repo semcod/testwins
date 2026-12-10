@@ -1,0 +1,40 @@
+{
+  "$id": "testwins.vui-transcript/v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "schema": {
+      "const": "testwins.vui-transcript/v1",
+      "type": "string"
+    },
+    "turns": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "text"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "turns"
+  ],
+  "title": "testwins.vui-transcript/v1",
+  "type": "object"
+}

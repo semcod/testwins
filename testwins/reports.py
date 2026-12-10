@@ -24,6 +24,8 @@ TASK_RESULT = 'testwins.task-result/v1'
 GATE = 'testwins.gate/v1'
 MANIFEST = 'testwins.report-manifest/v1'
 EVIDENCE = 'testwins.evidence/v1'
+VUI_TRANSCRIPT = 'testwins.vui-transcript/v1'
+VUI_REPORT = 'testwins.vui-report/v1'
 
 GATE_STATUSES = ('passed', 'failed', 'incomplete')
 CELL_STATUSES = ('observed', 'failed', 'incomplete')
@@ -365,6 +367,40 @@ class EvidenceV1(ReportModel):
 
 
 @dataclass
+class VuiTurnV1(NestedModel):
+    schema_id: ClassVar[str] = VUI_TRANSCRIPT
+    role: str
+    text: str
+    unknown: Mapping[str, Any] = field(default_factory=dict, repr=False)
+
+
+@dataclass
+class VuiTranscriptV1(ReportModel):
+    schema_id: ClassVar[str] = VUI_TRANSCRIPT
+    schema: str
+    id: str
+    turns: tuple[VuiTurnV1, ...]
+    unknown: Mapping[str, Any] = field(default_factory=dict, repr=False)
+
+
+@dataclass
+class VuiReportV1(ReportModel):
+    schema_id: ClassVar[str] = VUI_REPORT
+    schema: str
+    id: str
+    roles: tuple[str, ...]
+    ordered: bool
+    status: str
+    differences: tuple[Mapping[str, Any], ...] = ()
+    reference_digest: str | None = None
+    observed_digest: str | None = None
+    reference_turns: int = 0
+    observed_turns: int = 0
+    reasons: tuple[str, ...] = ()
+    unknown: Mapping[str, Any] = field(default_factory=dict, repr=False)
+
+
+@dataclass
 class ReportV1(ReportModel):
     schema_id: ClassVar[str] = REPORT
     schema: str
@@ -505,6 +541,8 @@ MODELS: dict[str, type[ReportModel]] = {
     GATE: GateV1,
     MANIFEST: ReportManifestV1,
     EVIDENCE: EvidenceV1,
+    VUI_TRANSCRIPT: VuiTranscriptV1,
+    VUI_REPORT: VuiReportV1,
 }
 
 FILENAMES: dict[str, str] = {
@@ -515,6 +553,8 @@ FILENAMES: dict[str, str] = {
     GATE: 'gate.v1',
     MANIFEST: 'report-manifest.v1',
     EVIDENCE: 'evidence.v1',
+    VUI_TRANSCRIPT: 'vui-transcript.v1',
+    VUI_REPORT: 'vui-report.v1',
 }
 
 SCHEMA_ROOT = Path(__file__).with_name('schemas')

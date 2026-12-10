@@ -40,6 +40,13 @@ def parser() -> argparse.ArgumentParser:
     g.add_argument('--ready-selector',required=True);g.add_argument('--timeout-ms',type=int,default=120000)
 
     i=sub.add_parser('init');i.add_argument('directory',type=Path);i.add_argument('--profile',choices=['minimal','clonerd'],default='minimal')
+    vui=sub.add_parser('vui',help='Compare declared VUI transcripts; speech quality is not measured')
+    vui.add_argument('--reference',type=Path,required=True)
+    vui.add_argument('--observed',type=Path,required=True)
+    vui.add_argument('--roles',default='user,system')
+    vui.add_argument('--unordered',action='store_true')
+    vui.add_argument('--json',action='store_true')
+    vui.add_argument('--out',type=Path)
     s=sub.add_parser('shared-scenario',help='One declared scenario compiled to WEB, CLI and API contracts')
     s.add_argument('action',choices=('validate','compile'))
     s.add_argument('--scenario',type=Path,required=True)
@@ -81,6 +88,9 @@ def main(argv: list[str] | None=None) -> int:
         if a.command=='tui':
             from .tui_cli import dispatch_tui
             return dispatch_tui(a)
+        if a.command=='vui':
+            from .vui import dispatch as dispatch_vui
+            return dispatch_vui(a)
         if a.command=='shared-scenario':
             from .shared_scenario import dispatch
             return dispatch(a)
