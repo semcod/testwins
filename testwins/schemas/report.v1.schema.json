@@ -367,6 +367,16 @@
     "environment": {
       "type": "object"
     },
+    "execution_id": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "findings": {
       "items": {
         "additionalProperties": true,

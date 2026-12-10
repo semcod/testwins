@@ -204,6 +204,26 @@
       },
       "type": "array"
     },
+    "evidence_descriptor": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "execution_id": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "gate": {
       "oneOf": [
         {

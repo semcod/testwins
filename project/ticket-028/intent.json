@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "ticketId": "ticket-028",
+  "title": "Execution id and durable evidence descriptor (TW-082-07/08 producer half)",
+  "owner": "cline",
+  "workstream": "integration",
+  "status": "IN_PROGRESS",
+  "phase": "EDIT",
+  "externalId": "TW-082-07",
+  "baseBranch": "ticket/027-shared-scenario",
+  "allowedPaths": [
+    "project/ticket-028/**",
+    "testwins/runner.py",
+    "testwins/reporting.py",
+    "tests/test_reports.py",
+    "testwins/verification.py",
+    "testwins/reports.py",
+    "testwins/schemas/**",
+    "tests/test_evidence.py",
+    "docs/information/report-sdk.md"
+  ]
+}

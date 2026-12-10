@@ -1,0 +1,85 @@
+{
+  "$id": "testwins.evidence/v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "app_revision": {
+      "oneOf": [
+        {
+          "additionalProperties": true,
+          "properties": {
+            "kind": {
+              "type": "string"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "revision": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "coverage": {
+      "type": "object"
+    },
+    "created": {
+      "type": "string"
+    },
+    "digests": {
+      "type": "object"
+    },
+    "execution_id": {
+      "type": "string"
+    },
+    "gate": {
+      "type": "object"
+    },
+    "note": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "project": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "schema": {
+      "const": "testwins.evidence/v1",
+      "type": "string"
+    },
+    "tool_version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "execution_id",
+    "run_id",
+    "project",
+    "created",
+    "tool_version"
+  ],
+  "title": "testwins.evidence/v1",
+  "type": "object"
+}

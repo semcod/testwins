@@ -23,6 +23,7 @@ TUI_REPORT = 'testwins.tui-report/v1'
 TASK_RESULT = 'testwins.task-result/v1'
 GATE = 'testwins.gate/v1'
 MANIFEST = 'testwins.report-manifest/v1'
+EVIDENCE = 'testwins.evidence/v1'
 
 GATE_STATUSES = ('passed', 'failed', 'incomplete')
 CELL_STATUSES = ('observed', 'failed', 'incomplete')
@@ -345,6 +346,25 @@ class BusinessResultV1(NestedModel):
 
 
 @dataclass
+class EvidenceV1(ReportModel):
+    """Ingest envelope: execution identity plus recomputable digests."""
+
+    schema_id: ClassVar[str] = EVIDENCE
+    schema: str
+    execution_id: str
+    run_id: str
+    project: str
+    created: str
+    tool_version: str
+    app_revision: AppRevisionV1 | None = None
+    gate: Mapping[str, Any] = field(default_factory=dict, repr=False)
+    coverage: Mapping[str, Any] = field(default_factory=dict, repr=False)
+    digests: Mapping[str, Any] = field(default_factory=dict, repr=False)
+    note: str | None = None
+    unknown: Mapping[str, Any] = field(default_factory=dict, repr=False)
+
+
+@dataclass
 class ReportV1(ReportModel):
     schema_id: ClassVar[str] = REPORT
     schema: str
@@ -361,6 +381,7 @@ class ReportV1(ReportModel):
     sticky_observations: tuple[Mapping[str, Any], ...] = ()
     observation_stability: Mapping[str, Any] = field(default_factory=dict, repr=False)
     ux_strategy: Any = None
+    execution_id: str | None = None
     app_revision: AppRevisionV1 | None = None
     business_result: BusinessResultV1 | None = None
     cell_plan: tuple[str, ...] = ()
@@ -462,6 +483,8 @@ class ReportManifestV1(ReportModel):
     authority: str
     report: str
     report_sha256: str
+    execution_id: str | None = None
+    evidence_descriptor: str | None = None
     coverage: CoverageV1 | None = None
     assessment: str | None = None
     gate: GateV1 | None = None
@@ -481,6 +504,7 @@ MODELS: dict[str, type[ReportModel]] = {
     TASK_RESULT: TaskResultV1,
     GATE: GateV1,
     MANIFEST: ReportManifestV1,
+    EVIDENCE: EvidenceV1,
 }
 
 FILENAMES: dict[str, str] = {
@@ -490,6 +514,7 @@ FILENAMES: dict[str, str] = {
     TASK_RESULT: 'task-result.v1',
     GATE: 'gate.v1',
     MANIFEST: 'report-manifest.v1',
+    EVIDENCE: 'evidence.v1',
 }
 
 SCHEMA_ROOT = Path(__file__).with_name('schemas')
