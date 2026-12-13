@@ -33,13 +33,17 @@ def _surface(page):
 COLLECTOR=Path(__file__).with_name("collector.js").read_text("utf-8")
 
 
-async def guard(context, cfg: dict) -> None:
+async def guard(context, cfg: dict, blocked: set[str] | None = None) -> None:
     allowed={origin(cfg["base_url"]),*[origin(u) for u in cfg["allowed_origins"]]}
     async def route_handler(route):
         try:valid=origin(route.request.url) in allowed
         except ValueError:valid=route.request.url.startswith(("data:","blob:"))
         if valid:await route.continue_()
-        else:await route.abort("blockedbyclient")
+        else:
+            if blocked is not None:
+                try:blocked.add(origin(route.request.url))
+                except ValueError:blocked.add("non-http")
+            await route.abort("blockedbyclient")
     await context.route("**/*",route_handler)
     if hasattr(context,"route_web_socket"):
         async def ws_handler(ws):
@@ -47,7 +51,11 @@ async def guard(context, cfg: dict) -> None:
             try: valid=origin(u) in allowed
             except ValueError: valid=False
             if valid:ws.connect_to_server()
-            else:await ws.close()
+            else:
+                if blocked is not None:
+                    try:blocked.add(origin(u))
+                    except ValueError:blocked.add("non-http")
+                await ws.close()
         await context.route_web_socket("**/*",ws_handler)
 
 
@@ -230,7 +238,7 @@ async def run(cfg: dict, output: Path) -> Path:
     except (OSError,subprocess.SubprocessError):fonts="unavailable"
     render_environment=digest({"platform":platform.platform(),"playwright":importlib.metadata.version("playwright"),
                                "fonts":sorted(fonts.splitlines()),"image_id":__import__("os").environ.get("TW_IMAGE_ID","unrecorded")})
-    snapshots=[];occurrences=[];cells=[];checks=[];run_gaps=[]
+    snapshots=[];occurrences=[];cells=[];checks=[];run_gaps=[];run_blocked_origins:set[str]=set()
     try:cfg["routes"]=await discover(cfg)
     except Exception as e:
         run_gaps.append({"kind":"crawl_failure","exception_type":type(e).__name__})
@@ -245,7 +253,7 @@ async def run(cfg: dict, output: Path) -> Path:
     if cfg["axe"]["enabled"] and Path(cfg["axe"]["path"]).is_file():axe_code=Path(cfg["axe"]["path"]).read_text("utf-8")
 
     run_cfg = cfg
-    async def capture(page,cdp,bname,dname,device,version,transport,stage,repeat,extra=None,*,frame_ids=(),surface_cfg=None):
+    async def capture(page,cdp,bname,dname,device,version,transport,stage,repeat,extra=None,*,frame_ids=(),surface_cfg=None,blocked_origins:set[str]|None=None):
         cfg = surface_cfg or run_cfg
         await settle(page,cfg)
         observed_frames = []; frame_gaps = []
@@ -283,6 +291,7 @@ async def run(cfg: dict, output: Path) -> Path:
         if s["fontsStatus"]!="loaded":s["gaps"].append({"kind":"fonts_pending","reason":"Fonts did not settle before capture."})
         axe_status="disabled"
         axe_data=None
+        axe_error=None
         if cfg["axe"]["enabled"]:
             if not axe_code:
                 axe_status="unavailable"
@@ -293,9 +302,10 @@ async def run(cfg: dict, output: Path) -> Path:
                     await _surface(page).evaluate(axe_code)
                     axe_data=await asyncio.wait_for(page.evaluate("async masks => {const r=await axe.run({exclude:masks.map(s=>[s])},{iframes:false,runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});const pick=n=>{let rect=null;if(Array.isArray(n.target)&&n.target.length===1&&typeof n.target[0]==='string'){try{const el=document.querySelector(n.target[0]);if(el){const b=el.getBoundingClientRect();if(b.width>0&&b.height>0)rect={x:b.x,y:b.y,width:b.width,height:b.height};}}catch(_){}}const check=(n.any&&n.any[0])||(n.all&&n.all[0])||null;return {target:n.target,failureSummary:n.failureSummary||'',data:(check&&check.data)||null,rect};};return {violations:r.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,helpUrl:v.helpUrl,nodes:v.nodes.map(pick)})),incomplete:r.incomplete.map(x=>x.id),incomplete_details:r.incomplete.map(x=>({id:x.id,count:x.nodes.length,nodes:x.nodes.slice(0,5).map(n=>({target:n.target,message:((n.any&&n.any[0]&&n.any[0].message)||n.failureSummary||'')}))}))};}",cfg["capture"]["mask_selectors"]),30)
                     findings+=from_axe(axe_data);axe_status="completed"
-                except Exception:
+                except Exception as exc:
                     axe_status="error"
-                    if cfg["axe"]["required"]:s["gaps"].append({"kind":"required_detector_failed","reason":"axe-core did not complete."})
+                    axe_error=f"{type(exc).__name__}: {str(exc)[:200]}"
+                    if cfg["axe"]["required"]:s["gaps"].append({"kind":"required_detector_failed","reason":"axe-core did not complete.","exception_type":type(exc).__name__,"detail":str(exc)[:200]})
         folder=Path("evidence")/f"{bname}-{dname}"/f"r{repeat}"/slug(stage)
         if hasattr(page, 'scope'):
             folder=Path('evidence')/f'{bname}-{dname}'/f'r{repeat}'/slug(stage.split('::frame::')[0])/'frames'/page.definition['id']
@@ -316,7 +326,8 @@ async def run(cfg: dict, output: Path) -> Path:
         ss={"meta":meta,"image":evidence[0],"data":evidence[1],"html":evidence[2],
             "annotation":str(folder/"annotated.png"),"stable":stable,"stability":s['stability'],"baseline":bstatus,
             "axe":axe_status,"gaps":s["gaps"],"repeat":repeat,"overlays":s.get("overlays",[]),
-            "sticky_regions":s.get('sticky_regions',[])}
+            "sticky_regions":s.get('sticky_regions',[]),"blocked_origins":sorted(blocked_origins or ())}
+        if axe_error is not None:ss["axe_error"]=axe_error
         from .performance import measure
         ss["performance"]=await measure(cdp,cfg["performance"])
         if ss["performance"]["status"]=="incomplete":
@@ -336,9 +347,10 @@ async def run(cfg: dict, output: Path) -> Path:
         for repeat in range(1,cfg["capture"]["repeats"]+1):
             for scene in scenes:
                 context=None
+                scene_blocked:set[str]=set()
                 try:
                     context=await browser.new_context(**context_options(cfg,device,bname,scene))
-                    await guard(context,cfg)
+                    await guard(context,cfg,scene_blocked)
                     page=await context.new_page();page.set_default_timeout(cfg["capture"]["timeout_ms"])
                     page.set_default_navigation_timeout(cfg["capture"]["timeout_ms"])
                     expect.set_options(timeout=cfg["capture"]["timeout_ms"])
@@ -356,7 +368,7 @@ async def run(cfg: dict, output: Path) -> Path:
                                 raise
                             await page.emulate_media(reduced_motion="reduce")
                         await page.evaluate("() => { if(!window.__tw_instant){window.__tw_instant=true;const orig=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(a){if(a&&typeof a==='object'&&a.behavior==='smooth')a=Object.assign({},a,{behavior:'instant'});return orig.call(this,a);};} }")
-                    await capture(page,cdp,bname,dname,device,version,transport,scene["id"]+"--initial",repeat,frame_ids=scene.get('frames',[]))
+                    await capture(page,cdp,bname,dname,device,version,transport,scene["id"]+"--initial",repeat,frame_ids=scene.get('frames',[]),blocked_origins=scene_blocked)
                     cell["observed_scenes"]+=1
                     if not scene.get("steps"):
                         last_y=0
@@ -364,13 +376,13 @@ async def run(cfg: dict, output: Path) -> Path:
                             y=await scroll_tile(page,cdp,device)
                             if abs(y-last_y)<1:break
                             last_y=y
-                            await capture(page,cdp,bname,dname,device,version,transport,scene["id"]+f"--scroll-{tile}",repeat,frame_ids=scene.get('frames',[]))
+                            await capture(page,cdp,bname,dname,device,version,transport,scene["id"]+f"--scroll-{tile}",repeat,frame_ids=scene.get('frames',[]),blocked_origins=scene_blocked)
                     failed=False
                     for step in scene.get("steps",[]):
                         check=check_index[(cell["id"],repeat,scene["id"],step["id"])]
                         if failed:continue
                         if cfg["capture"]["before_steps"]:
-                            await capture(page,cdp,bname,dname,device,version,transport,scene["id"]+"--"+step["id"]+"--before",repeat,frame_ids=scene.get('frames',[]))
+                            await capture(page,cdp,bname,dname,device,version,transport,scene["id"]+"--"+step["id"]+"--before",repeat,frame_ids=scene.get('frames',[]),blocked_origins=scene_blocked)
                             check["before"]=snapshots[-1]["image"]
                         from . import ux
                         ux_spec = ux.contract(cfg, step)
@@ -425,11 +437,12 @@ async def run(cfg: dict, output: Path) -> Path:
                             location = Path("evidence")/cell["id"]/f"r{repeat}"/slug(scene["id"]+"--"+step["id"])/"ux.json"
                             atomic_json(root/location, check["ux"])
                             check["ux_evidence"] = str(location)
-                        await capture(page,cdp,bname,dname,device,version,transport,scene["id"]+"--"+step["id"],repeat,error,frame_ids=scene.get('frames',[]))
+                        await capture(page,cdp,bname,dname,device,version,transport,scene["id"]+"--"+step["id"],repeat,error,frame_ids=scene.get('frames',[]),blocked_origins=scene_blocked)
                         check["after"]=snapshots[-1]["image"]
                 except Exception as exc:
                     cell["errors"].append({"scene":scene["id"],"repeat":repeat,"exception_type":type(exc).__name__,"message":str(exc),"code":"TW-CAPTURE-FAILED"})
                 finally:
+                    run_blocked_origins.update(scene_blocked)
                     if context:await context.close()
 
     async def browser_worker(pw,bname):
@@ -455,7 +468,7 @@ async def run(cfg: dict, output: Path) -> Path:
           "tool_version":__version__,"config_hash":config_hash,"matrix":cfg["matrix"],
           "environment":{"platform":platform.platform(),"playwright":importlib.metadata.version("playwright"),
                          "sandbox_enabled":cfg["sandbox"],"headless":cfg["headless"],"fixture_mode":__import__("os").environ.get("TW_VERIFICATION_FIXTURE","none")},
-          "ux_strategy":cfg.get("ux"),"cell_plan":cell_plan,"check_plan":check_plan,"cells":cells,"snapshots":snapshots,"occurrences":occurrences,"checks":checks,"run_gaps":run_gaps}
+          "ux_strategy":cfg.get("ux"),"cell_plan":cell_plan,"check_plan":check_plan,"cells":cells,"snapshots":snapshots,"occurrences":occurrences,"checks":checks,"run_gaps":run_gaps,"blocked_origins":sorted(run_blocked_origins)}
     finalize(root,data,cfg)
     log.append("run_completed",input_hash=config_hash,evidence=["report.json","manifest.json","proposals.json"],
                outcome="SUCCEEDED" if data["gate"]["exit_code"]==0 else "FAILED",state="finished")
