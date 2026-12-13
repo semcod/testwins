@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 from urllib.parse import urlsplit
-from .config import load, MATRICES
+from .config import load, validate, MATRICES
 from .util import atomic_json
 
 
@@ -18,6 +18,7 @@ def parser() -> argparse.ArgumentParser:
     r.add_argument('--url');r.add_argument('--matrix',choices=MATRICES);r.add_argument('--output',type=Path,default=Path('artifacts'))
     r.add_argument('--headless',action='store_true',default=None);r.add_argument('--chromium-executable')
     r.add_argument('--color-scheme',choices=('light','dark','no-preference'),default=None)
+    r.add_argument('--allow-origin',action='append',default=None,help='Allow read-only network requests to an additional origin (e.g. API backend) alongside --url')
     r.add_argument('--no-axe',action='store_true',help='Explicitly remove axe checks from this audit scope')
     v=sub.add_parser('validate');v.add_argument('--config',type=Path,required=True)
     v=sub.add_parser('verify');v.add_argument('run',type=Path)
@@ -105,7 +106,8 @@ def main(argv: list[str] | None=None) -> int:
         if a.command=='doctor':
             import importlib.metadata, importlib.util, shutil
             from pathlib import Path
-            result={'package':'testwins','python':sys.version.split()[0], 'docker':shutil.which('docker'),'packages':{}}
+            from . import __version__
+            result={'package':'testwins','version':__version__,'python':sys.version.split()[0], 'docker':shutil.which('docker'),'packages':{}}
             for name in ('testwins','testql','playwright','subactor-subllm','litellm','opencv-python-headless','ultralytics','mss','pyautogui','pexpect','pyte'):
                 try:result['packages'][name]=importlib.metadata.version(name)
                 except importlib.metadata.PackageNotFoundError:result['packages'][name]=None
@@ -173,10 +175,20 @@ def main(argv: list[str] | None=None) -> int:
                     if a.config is None and target_path!='/':
                         overrides['routes']=[{'id':'target','path':target_path}]
             c=load(cfg_path,**overrides)
+            if a.allow_origin:
+                merged=list(c.get('allowed_origins') or [])
+                for extra_origin in a.allow_origin:
+                    if extra_origin not in merged:
+                        merged.append(extra_origin)
+                c['allowed_origins']=merged
+                c=validate(c)
             if a.chromium_executable:c['executables']['chromium']=a.chromium_executable
             if a.no_axe:c['axe']['enabled']=False
             root=asyncio.run(run(c,a.output));r=json.loads((root/'report.json').read_text('utf-8'))
-            print(json.dumps({'run':str(root),'coverage':r['coverage'],'summary':r['summary']},ensure_ascii=False,indent=2))
+            out={'run':str(root),'coverage':r['coverage'],'summary':r['summary']}
+            if r.get('blocked_origins'):
+                out['blocked_origins']=r['blocked_origins']
+            print(json.dumps(out,ensure_ascii=False,indent=2))
             return r['gate']['exit_code']
         if a.command=='validate':
             load(a.config);result={'valid':True,'config':str(a.config)}
