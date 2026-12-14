@@ -1,0 +1,23 @@
+{
+  "artifactSha256": "sha256:20effbb0ad4f3f050ee6e5730252da529e59844278a97e298e8595e0965ce7d8",
+  "entryCount": 100,
+  "extraArtifacts": [
+    {
+      "artifactSha256": "sha256:6c8c160d5bb4f34c65e055c431a1d43e2bfd989d861f638bd45f8fd62850d2af",
+      "format": "toon@1",
+      "path": "testwins/live/generated/gui-classes.toon"
+    }
+  ],
+  "generator": {
+    "name": "wellmanifest-registry",
+    "version": "0.1.0"
+  },
+  "projectionId": "GUI_CLASSES_V1",
+  "schema": "wellmanifest.registry/sidecar/v1",
+  "semanticSha256": "sha256:02312d75c4f792c4be4d42657ed43aa59d40e5b1619e394b437278cef0f00dfd",
+  "source": "testwins/live/gui-catalog.registry.policy",
+  "specSha256": "sha256:0a8f990627add03b3503e0555583a1317948574bc6657f82f438be831fac6ec6",
+  "target": "testwins/live/generated/gui-classes.projection.json",
+  "targetFormat": "repo-json@1",
+  "targetSchema": "wellmanifest.poa/registry/v1"
+}

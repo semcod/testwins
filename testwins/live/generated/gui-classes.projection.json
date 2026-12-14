@@ -1,0 +1,1214 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-ACCESSIBLE-NAME",
+      "name": "Brak nazwy kontrolki",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-ACCESSIBLE-NAME"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-ALIGNMENT",
+      "name": "Nierówne krawędzie",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-ALIGNMENT"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-ALIGNMENT-CANDIDATE",
+      "name": "Odchylenie wyrównania rodzeństwa",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-ALIGNMENT-CANDIDATE"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-ARIA-HIDDEN-FOCUS",
+      "name": "Fokus wewnątrz aria-hidden",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-ARIA-HIDDEN-FOCUS"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-AUTH-COVERAGE",
+      "name": "Nieosiągnięty stan po zalogowaniu",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-AUTH-COVERAGE"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-AUTH-FORM-ACTION",
+      "name": "Formularz uwierzytelniania bez atrybutu action",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-AUTH-FORM-ACTION"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-AUTH-FORM-AUTOCOMPLETE",
+      "name": "Brak autocomplete na polu hasła",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-AUTH-FORM-AUTOCOMPLETE"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-AUTH-FORM-METHOD",
+      "name": "Formularz uwierzytelniania bez method='post'",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-AUTH-FORM-METHOD"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-AUTH-FORM-NO-PARENT",
+      "name": "Pole hasła poza formularzem",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-AUTH-FORM-NO-PARENT"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-AUTOFILL",
+      "name": "Autofill zmienia czytelność",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-AUTOFILL"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-BACK-FORWARD",
+      "name": "Back/forward psuje stan",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-BACK-FORWARD"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-BROWSER-DIFFERENCE",
+      "name": "Różnice między silnikami",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-BROWSER-DIFFERENCE"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-CANVAS",
+      "name": "Błędny canvas/WebGL",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-CANVAS"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-CHART-MEANING",
+      "name": "Błędna prezentacja wykresu",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-CHART-MEANING"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-COLOR-ONLY",
+      "name": "Znaczenie tylko przez kolor",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-COLOR-ONLY"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-COMPONENT-DRIFT",
+      "name": "Rozjazd wspólnego komponentu",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-COMPONENT-DRIFT"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-CONTRAST",
+      "name": "Niski kontrast tekstu",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-CONTRAST"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-CONTROL-OCCLUDED",
+      "name": "Zasłonięta kontrolka",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-CONTROL-OCCLUDED"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-COPY-SEMANTICS",
+      "name": "Niezrozumiała/nieprawdziwa etykieta",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-COPY-SEMANTICS"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-DEEP-LINK",
+      "name": "Nie działa wejście bezpośrednie",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-DEEP-LINK"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-DIALOG-OFFSCREEN",
+      "name": "Dialog poza ekranem",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-DIALOG-OFFSCREEN"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-DISABLED-STATE",
+      "name": "Błędna aktywność kontrolki",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-DISABLED-STATE"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-DPR",
+      "name": "Artefakty przy innej skali",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-DPR"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-EMPTY-UI",
+      "name": "Pusty render",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-EMPTY-UI"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-ENCODING",
+      "name": "Niepoprawne znaki",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-ENCODING"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-ERROR-PLACEMENT",
+      "name": "Komunikat błędu w złym miejscu",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-ERROR-PLACEMENT"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-EXPECTATION",
+      "name": "Niespełnione oczekiwanie UI",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-EXPECTATION"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-FLASH-SAFETY",
+      "name": "Ryzykowne błyski",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-FLASH-SAFETY"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-FLEX-SHRINK",
+      "name": "Nadmierne ściskanie kontrolek",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-FLEX-SHRINK"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-FLICKER",
+      "name": "Migotanie/FOUT/FOUC",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-FLICKER"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-FOCUS-OBSCURED",
+      "name": "Fokus na zasłoniętym elemencie",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-FOCUS-OBSCURED"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-FOCUS-ORDER",
+      "name": "Nielogiczna kolejność fokusu",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-FOCUS-ORDER"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-FOCUS-VISIBLE",
+      "name": "Brak wskaźnika fokusu",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-FOCUS-VISIBLE"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-FONT-FALLBACK",
+      "name": "Inny font lub brak glifów",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-FONT-FALLBACK"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-FONT-PENDING",
+      "name": "Fonty nie zakończyły ładowania",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-FONT-PENDING"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-FONT-SIZE",
+      "name": "Bardzo mały tekst",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-FONT-SIZE"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-GRAPHIC-DUPLICATE",
+      "name": "Zduplikowana forma graficzna w widoku",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-GRAPHIC-DUPLICATE"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-GRID-WRAP",
+      "name": "Błędna liczba kolumn",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-GRID-WRAP"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-HITBOX",
+      "name": "Obszar kliknięcia niezgodny z obrazem",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-HITBOX"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-HOVER-TOUCH",
+      "name": "Funkcja wymaga hover na dotyku",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-HOVER-TOUCH"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-ICON-WRONG",
+      "name": "Błędna ikona",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-ICON-WRONG"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-IFRAME-COVERAGE",
+      "name": "Wnętrze iframe nie zostało zbadane",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-IFRAME-COVERAGE"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-IMAGE-BLUR",
+      "name": "Rozmyty obraz/ikona",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-IMAGE-BLUR"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-IMAGE-BROKEN",
+      "name": "Uszkodzony obraz",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-IMAGE-BROKEN"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-IMAGE-DISTORTED",
+      "name": "Zniekształcony obraz",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-IMAGE-DISTORTED"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-IME",
+      "name": "Uszkodzone wprowadzanie złożone",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-IME"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-JITTER",
+      "name": "Drżenie elementu",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-JITTER"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-KEYBOARD-TRAP",
+      "name": "Pułapka klawiaturowa",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-KEYBOARD-TRAP"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-LANDMARKS",
+      "name": "Niepoprawna semantyka struktur",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-LANDMARKS"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-LAYOUT-UNSTABLE",
+      "name": "Układ porusza się podczas pomiaru",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-LAYOUT-UNSTABLE"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-LAZY-LOAD",
+      "name": "Niewczytane treści po scrollu",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-LAZY-LOAD"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-LINE-HEIGHT",
+      "name": "Za ciasna interlinia",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-LINE-HEIGHT"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-LINK-TARGET",
+      "name": "Link prowadzi w złe miejsce",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-LINK-TARGET"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-LOADING-STUCK",
+      "name": "Nieskończony stan ładowania",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-LOADING-STUCK"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-LOCALIZATION",
+      "name": "Długie tłumaczenie psuje układ",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-LOCALIZATION"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-MODAL-BACKDROP",
+      "name": "Błędny backdrop",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-MODAL-BACKDROP"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-NATIVE-DPI",
+      "name": "Błędy skali natywnego GUI",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-NATIVE-DPI"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-NATIVE-WINDOW",
+      "name": "Natywne okno poza pulpitem",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-NATIVE-WINDOW"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-ORIENTATION",
+      "name": "Błąd po obrocie",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-ORIENTATION"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-OVERLAY-CONTRACT",
+      "name": "Niespójny kontrakt warstwy nakładki",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-OVERLAY-CONTRACT"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-PAGINATION",
+      "name": "Błąd paginacji",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-PAGINATION"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-PIXEL-DRIFT",
+      "name": "Zmiana obrazu względem poprzedniego skanu",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-PIXEL-DRIFT"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-POINTER-DISABLED",
+      "name": "Interaktywna kontrolka ignoruje wskaźnik",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-POINTER-DISABLED"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-POPOVER-CLIP",
+      "name": "Menu/tooltip przycięty",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-POPOVER-CLIP"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-PRINT",
+      "name": "Ucięty wydruk",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-PRINT"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-RACE",
+      "name": "Wyświetlenie nieaktualnego stanu",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-RACE"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-REDIRECT-LOOP",
+      "name": "Pętla przekierowań",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-REDIRECT-LOOP"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-REDUCED-MOTION",
+      "name": "Ignorowanie ograniczenia ruchu",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-REDUCED-MOTION"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-RESOURCE-GAP",
+      "name": "Analiza ograniczona zasobami",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-RESOURCE-GAP"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-RTL",
+      "name": "Błędy pisma od prawej",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-RTL"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-SAFE-AREA",
+      "name": "Element pod wycięciem ekranu",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-SAFE-AREA"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-SCROLL-LOCK",
+      "name": "Scroll zablokowany po zamknięciu",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-SCROLL-LOCK"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-SCROLL-RESTORE",
+      "name": "Błędne przywrócenie scrolla",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-SCROLL-RESTORE"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-SEARCH-FILTER",
+      "name": "Wyniki niezgodne z filtrem",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-SEARCH-FILTER"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-SESSION-LEAK",
+      "name": "Widoczny stan innego użytkownika",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-SESSION-LEAK"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-SHADOW-CLOSED",
+      "name": "Zamknięty Shadow DOM",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-SHADOW-CLOSED"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-SOFT-KEYBOARD",
+      "name": "Klawiatura ekranowa zasłania pole",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-SOFT-KEYBOARD"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-SPACING",
+      "name": "Niespójne odstępy",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-SPACING"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-STALE-CACHE",
+      "name": "Nieaktualny interfejs",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-STALE-CACHE"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-STATE-LOSS",
+      "name": "Utrata wpisanych danych",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-STATE-LOSS"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-STATUS-ANNOUNCEMENT",
+      "name": "Zmiana nieogłaszana czytnikowi",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-STATUS-ANNOUNCEMENT"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-STICKY",
+      "name": "Sticky zachodzi na treść",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-STICKY"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-STICKY-CONTRACT",
+      "name": "Nagłówek sticky zasłania treść poza kontraktem",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-STICKY-CONTRACT"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-SUBMIT-DUPLICATE",
+      "name": "Podwójne wysłanie",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-SUBMIT-DUPLICATE"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-SVG",
+      "name": "Błędna ikona SVG",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-SVG"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-TARGET-SMALL",
+      "name": "Mały cel dotykowy",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-TARGET-SMALL"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-TERMINAL-COLOR",
+      "name": "Nieczytelne kolory TUI",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-TERMINAL-COLOR"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-TERMINAL-WRAP",
+      "name": "Błędy zawijania terminala",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-TERMINAL-WRAP"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-TEXT-CLIPPED",
+      "name": "Obcięty tekst",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-TEXT-CLIPPED"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-TEXT-DUPLICATE",
+      "name": "Zduplikowana treść tekstowa w widoku",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-TEXT-DUPLICATE"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-TEXT-OVERLAP",
+      "name": "Nachodzenie tekstu",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-TEXT-OVERLAP"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-THEME",
+      "name": "Błędy jasnego/ciemnego motywu",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-THEME"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-TOOLTIP-HOVER",
+      "name": "Tooltip znika lub zasłania treść",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-TOOLTIP-HOVER"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-TRUNCATION-MEANING",
+      "name": "Ellipsis ukrywa istotną treść",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-TRUNCATION-MEANING"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-VALIDATION",
+      "name": "Błędna walidacja pola",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-VALIDATION"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-VIDEO",
+      "name": "Brak odtwarzania lub sterowania",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-VIDEO"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-VIEWPORT-META",
+      "name": "Brak meta viewport",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-VIEWPORT-META"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-VIEWPORT-OVERFLOW",
+      "name": "Poziomy scroll całego dokumentu",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-VIEWPORT-OVERFLOW"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-VIRTUAL-LIST",
+      "name": "Znikające/duplikowane wiersze",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-VIRTUAL-LIST"
+    },
+    {
+      "content_sha256": "sha256:3b059f3bc48003f39a4ad55852908f2616747cee828178964bc50ce2b6df8bc5",
+      "effects": [
+        "read"
+      ],
+      "id": "GUI-ZOOM-REFLOW",
+      "name": "Utrata treści przy zoomie",
+      "source_id": "GUI_CLASSES",
+      "source_kind": "poa-process",
+      "source_path": "testwins/live/catalog.json",
+      "uri": "poa-process://GUI-ZOOM-REFLOW"
+    }
+  ],
+  "entry_count": 100,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "GUI_CLASSES_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "testwins/live/gui-catalog.registry.policy",
+  "spec_sha256": "sha256:0a8f990627add03b3503e0555583a1317948574bc6657f82f438be831fac6ec6",
+  "target_schema": "wellmanifest.poa/registry/v1",
+  "ttl": null
+}
