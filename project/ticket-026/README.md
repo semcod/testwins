@@ -1,5 +1,7 @@
 # ticket-026 — Export the observed business result (TW-082-03)
 
+- **Status**: DONE
+
 ## Goal
 
 A consumer that needs the *outcome* (invoice total, order id, confirmation

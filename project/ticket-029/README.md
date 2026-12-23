@@ -1,5 +1,7 @@
 # ticket-029 — Reference VUI transcripts and comparison (TW-082-05)
 
+- **Status**: DONE
+
 ## Goal
 
 A voice interface is judged by its transcript, not by a screenshot. Testwins

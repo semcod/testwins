@@ -1,5 +1,7 @@
 # PLF-004 / ticket-004 — Scroll-aware touch-target geometry
 
+- **Status**: DONE
+
 Allocated by the local Planfile SDK on 2026-09-24. One writer owns
 `ticket/004-touch-target-geometry` and the matching canonical worktree/lease.
 

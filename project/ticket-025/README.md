@@ -1,5 +1,7 @@
 # ticket-025 — Bind report evidence to the tested application revision (TW-082-02)
 
+- **Status**: DONE
+
 ## Goal
 
 Every report and manifest names the application revision it observed, so a

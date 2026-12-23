@@ -50,9 +50,14 @@ testwins = ["*.js", "*.json", "resources/axe.min.js", "resources/**/*", "live/*.
 [tool.setuptools.exclude-package-data]
 "*" = ["*.pyc", "*.pyo", "**/__pycache__/*"]
 
+[tool.wellmanifest]
+standard = "0.20.183"
+revision = "4aa1e46cde7cfbb7bbb76f6a48717d3164cee8c5"
+gate = "project/governance-check.sh"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-m 'not browser'"
+addopts = "-p wellmanifest_governance -m 'not browser'"
 markers = ["browser: real browser integration (opt-in)", "integration: installed optional integration"]
 
 [tool.costs]

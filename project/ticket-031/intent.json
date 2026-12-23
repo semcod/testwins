@@ -1,0 +1,136 @@
+{
+  "allowedPaths": [
+    "project/ticket-031/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    ".governance/**",
+    ".aider.conf.yml",
+    ".cache",
+    ".cursor/rules/**",
+    ".gitattributes",
+    ".githooks/**",
+    ".github/copilot-instructions.md",
+    ".github/workflows/new-project-branch-hygiene.yml",
+    ".github/workflows/new-project-governance.yml",
+    ".gitignore",
+    ".subactor/**",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "project.bat",
+    "project.sh",
+    "project/governance-check.bat",
+    "project/governance-check.sh",
+    "project/new-ticket.sh",
+    "project/readme.sh",
+    "scripts/install-agent-hosts.sh",
+    "scripts/runtime.sh",
+    "wellmanifest_governance.py",
+    "worktree-guard.yaml",
+    "pyproject.toml",
+    "project/ticket-001/README.md",
+    "project/ticket-004/README.md",
+    "project/ticket-005/README.md",
+    "project/ticket-007/README.md",
+    "project/ticket-008/README.md",
+    "project/ticket-009/README.md",
+    "project/ticket-010/README.md",
+    "project/ticket-012/README.md",
+    "project/ticket-016/README.md",
+    "project/ticket-017/README.md",
+    "project/ticket-018/README.md",
+    "project/ticket-019/README.md",
+    "project/ticket-020/README.md",
+    "project/ticket-021/README.md",
+    "project/ticket-022/README.md",
+    "project/ticket-024/README.md",
+    "project/ticket-025/README.md",
+    "project/ticket-026/README.md",
+    "project/ticket-027/README.md",
+    "project/ticket-028/README.md",
+    "project/ticket-029/README.md"
+  ],
+  "classification": {
+    "kind": "SERVICE",
+    "origin": "requested",
+    "priority": "P1"
+  },
+  "conflictsWith": [],
+  "delivery": {
+    "acceptedBaseSha": "91230a1c1c2206aca6c18e639f716cd2bd1284b9",
+    "architecture": {
+      "components": [
+        {
+          "name": "governance-baseline",
+          "paths": [
+            "**"
+          ]
+        }
+      ],
+      "dataChanges": [],
+      "decision": "Migrate the partial Wellman scaffold to the full published standard and assign the package directories, which the default manifest leaves without an owner.",
+      "interfaceChanges": [],
+      "responsibilityChanges": false,
+      "rollback": "Revert the adoption pull request.",
+      "status": "accepted",
+      "ui": {
+        "evidence": [],
+        "impact": "none",
+        "states": []
+      }
+    },
+    "budgets": {
+      "maxAffectedComponents": 5,
+      "maxImplementationFiles": 15,
+      "maxPublicInterfaceChanges": 3,
+      "maxRuntimeDependencies": 3
+    },
+    "complexity": "L",
+    "estimatedMinutes": 90,
+    "nonGoals": [
+      "No change to package code, tests, documentation content or releases.",
+      "No cleanup of earlier branches or worktrees."
+    ],
+    "outcome": "The repository uses the published wellmanifest/new-project 0.20.183 governance and every tracked file has an owning workstream.",
+    "runtimeDependencies": [],
+    "standardAdoption": {
+      "fromRevision": null,
+      "sourceRepository": "wellmanifest/new-project",
+      "toRevision": "4aa1e46cde7cfbb7bbb76f6a48717d3164cee8c5"
+    },
+    "targetBranch": "main",
+    "validation": [
+      {
+        "commands": [
+          "python3 scripts/create_adoption_lock.py --target-root TARGET --source-revision 4aa1e46cde7cfbb7bbb76f6a48717d3164cee8c5 --check"
+        ],
+        "criterion": "AC-01",
+        "evidence": "Run from a checkout of the standard at that revision; it reports no drift."
+      },
+      {
+        "commands": [
+          "./project/governance-check.sh --actor agent"
+        ],
+        "criterion": "AC-02",
+        "evidence": "GOV-PASS on the ticket commit."
+      },
+      {
+        "commands": [
+          "python -m pytest -q -m 'not browser'"
+        ],
+        "criterion": "AC-03",
+        "evidence": "The non-browser tests pass; no package file changes."
+      }
+    ]
+  },
+  "dependsOn": [],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "integrationTicket": null,
+  "schema": "new-project.intent/v3",
+  "stacks": [],
+  "summary": "Adopt native new-project governance",
+  "ticket": "ticket-031",
+  "workstream": "governance"
+}

@@ -1,5 +1,7 @@
 # ticket-028 — Execution id and durable evidence descriptor (TW-082-07/08 producer half)
 
+- **Status**: DONE
+
 ## Why only the producer half
 
 TW-082-07 is owned by `uritime/uribus` and TW-082-08 by `uritime/urtlog`. Both are

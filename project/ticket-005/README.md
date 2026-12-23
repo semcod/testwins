@@ -1,5 +1,7 @@
 # PLF-005 / ticket-005 — Observation stability and coherent retries
 
+- **Status**: DONE
+
 Allocated by the Planfile SDK on 2026-09-24. One writer owns
 `ticket/005-observation-stability` and its canonical worktree/lease.
 
