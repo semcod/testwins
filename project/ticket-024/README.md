@@ -1,5 +1,7 @@
 # ticket-024 — Typed public report SDK (TW-082-01)
 
+- **Status**: DONE
+
 ## Goal
 
 Give consumers one typed, versioned surface for the four report dialects Testwins

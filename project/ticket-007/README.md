@@ -1,5 +1,7 @@
 # PLF-007 / ticket-007 — Bounded frame observation
 
+- **Status**: DONE
+
 Existing Planfile ticket resumed on 2026-09-24 under the user's instruction to
 continue implementation, tests and publication. One writer owns the canonical
 `ticket/007-frame-observation` worktree and exact fenced lease.

@@ -1,5 +1,7 @@
 # ticket-021 — First-class `testwins tui` CLI subcommand wrapping `PyteTerminalSurface`
 
+- **Status**: DONE
+
 ## Goal
 Expose `PyteTerminalSurface` and `TerminalSession` via a first-class `testwins tui` CLI subcommand (`PLF-2565`) so operators and CI pipelines can audit ANSI/VT100 terminal frames (`--input`) or live PTY commands (`--exec` / `--arg`) for 2D box geometry, truecolor palette drift (`--palette`), and required text assertions (`--expect-text`), and declare `pyte>=0.8.2,<1` in `[project.optional-dependencies].terminal`.
 

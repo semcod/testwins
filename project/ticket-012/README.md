@@ -1,5 +1,7 @@
 # PLF-012 — Visually empty CSS clip paths
 
+- **Status**: DONE
+
 C2004's accessible runtime probe keeps a live announcement inside
 `clip-path: inset(50%)`. DOM Range rectangles remain nonempty although no
 text is painted, causing repeated false TW-TEXT-CLIPPED findings.

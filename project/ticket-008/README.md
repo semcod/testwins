@@ -1,5 +1,7 @@
 # PLF-008 / ticket-008 — C2004 and DisplayNet validation
 
+- **Status**: DONE
+
 Allocated by the Planfile SDK on 2026-09-24 for the user's explicit request
 to run tests against maskservice/c2004 and DisplayNet.
 

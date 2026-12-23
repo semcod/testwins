@@ -1,5 +1,7 @@
 # ticket-027 — Shared WEB/CLI/API scenario (TW-082-04)
 
+- **Status**: DONE
+
 ## Goal
 
 One declared scenario, one scenario identifier, three interfaces. A consumer can

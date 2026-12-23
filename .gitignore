@@ -29,3 +29,9 @@ build/
 /.planfile/
 .koru/
 .planfile/
+
+# Repository-local worktrees and operational state
+/.subactor/sessions/
+/.subactor/receipts/
+/.subactor/snapshots/
+*.egg

@@ -1,5 +1,7 @@
 # PLF-001 / ticket-001 — UX strategies and evidence-bound repair guidance
 
+- **Status**: DONE
+
 Allocated by the local Planfile SDK on 2026-09-23 as **PLF-001**. The worktree
 layout alias is `ticket-001`, branch `ticket/001-ux-strategies`.
 
