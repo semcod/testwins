@@ -83,6 +83,8 @@ def finalize(root: Path, data: dict, cfg: dict) -> None:
          'scope': s['meta'].get('scope', {}), 'repeat': s['repeat'], 'stable': s['stable'],
          'evidence': s['data'], **o}
         for s in data['snapshots'] for o in s.get('sticky_regions', [])]
+    from .business import assess as assess_business
+    data["business_result"]=assess_business(root,data,cfg)
     data["gate"]=evaluate(data)
     data["limitations"]=[
         "Confirmed means a repeatable detector/explicit UI-contract violation, not proof of product intent or a guarantee of all defects.",
@@ -103,6 +105,18 @@ def finalize(root: Path, data: dict, cfg: dict) -> None:
     html_report(root,data)
     matrix_csv(root,data)
     junit(root,data)
+    descriptor={"schema":"testwins.evidence/v1","execution_id":data.get("execution_id",data["run_id"]),
+        "run_id":data["run_id"],"project":data["project"],"created":data["created"],
+        "tool_version":data["tool_version"],"app_revision":data.get("app_revision"),
+        "gate":{"status":data["gate"]["status"],"exit_code":data["gate"]["exit_code"],
+                "reasons":data["gate"]["reasons"]},
+        "coverage":{"state":data["coverage"]["state"],"expected_cells":data["coverage"]["expected_cells"],
+                    "incomplete_cells":data["coverage"]["incomplete_cells"]},
+        "digests":{"report":file_digest(root/"report.json"),"report_schema":"testwins.report/v1",
+                   "config":data["config_hash"],
+                   "business_result":(data.get("business_result") or {}).get("digest")},
+        "note":"A declaration plus recomputable digests; not a signature and not proof of authorship."}
+    atomic_json(root/"evidence.json",descriptor)
     inventory=[]
     for p in sorted(root.rglob("*")):
         if p.is_file() and p.name not in ("manifest.json",) and "logs" not in p.relative_to(root).parts:
@@ -110,6 +124,10 @@ def finalize(root: Path, data: dict, cfg: dict) -> None:
     atomic_json(root/"manifest.json",{"schema":"testwins.report-manifest/v1","authority":"none",
         "report":"report.json","report_sha256":file_digest(root/"report.json"),"coverage":data["coverage"],
         "assessment":data["gate"]["status"],"gate":data["gate"],
+        "execution_id":descriptor["execution_id"],
+        "evidence_descriptor":"evidence.json",
+        "app_revision":data.get("app_revision"),
+        "business_result":data.get("business_result"),
         "wellmanifest_logs":{"event_schema":"wellmanifest.logs/event/v1","upstream_contract":"0.5.0",
                               "upstream_conformance":"not_executed_here; run standards command with trusted upstream checkout"},
         "wellmanifest_docs":{"status":"unverified","reason":"Public repository returned 404; no conformity claim"},

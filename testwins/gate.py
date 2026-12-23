@@ -16,9 +16,27 @@ def plan_checks(cfg: dict, scenes: list[dict], cells: list[str]) -> list[dict]:
             for scene in scenes for step in scene.get('steps',[])]
 
 
-def evaluate(report: dict) -> dict:
+def evaluate(report: Any) -> dict:
+    """Accept a typed model or a dictionary; a typed report never bypasses a check."""
+    if hasattr(report,'to_dict'):report=report.to_dict()
     incomplete=[];failures=[]
     if report.get('schema')!='testwins.report/v1':incomplete.append('unsupported_report_schema')
+    # A required application revision must be present; absent is unbound, never a pass.
+    revision=report.get('app_revision') or {}
+    if isinstance(revision,dict) and revision.get('required') is True:
+        declared=revision.get('revision')
+        if not isinstance(declared,str) or not declared.strip():
+            incomplete.append('app_revision_unbound')
+    # A declared business result must be observed; an expected value must match.
+    # A mismatch is failed evidence (the outcome is wrong), not incomplete evidence.
+    business=report.get('business_result') or {}
+    if isinstance(business,dict):
+        state=business.get('status')
+        if business.get('required') is True and state in ('missing','conflict','skipped',None):
+            incomplete.append('business_result_'+str(state or 'missing'))
+        if any(isinstance(row,dict) and row.get('matched') is False
+               for row in business.get('fields') or []):
+            failures.append('business_result_mismatch')
     checks=report.get('checks',[]);plan=report.get('check_plan')
     counts=Counter(c.get('status') for c in checks)
     if not isinstance(plan,list):

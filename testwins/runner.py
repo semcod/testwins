@@ -464,11 +464,13 @@ async def run(cfg: dict, output: Path) -> Path:
     async with async_playwright() as pw:
         await asyncio.gather(*(browser_worker(pw,b) for b in MATRICES[cfg["matrix"]]))
     from .reporting import finalize
-    data={"schema":"testwins.report/v1","run_id":run_id,"created":utc_now(),"project":cfg["project"],
+    data={"schema":"testwins.report/v1","run_id":run_id,"execution_id":run_id,
+          "created":utc_now(),"project":cfg["project"],
           "tool_version":__version__,"config_hash":config_hash,"matrix":cfg["matrix"],
           "environment":{"platform":platform.platform(),"playwright":importlib.metadata.version("playwright"),
                          "sandbox_enabled":cfg["sandbox"],"headless":cfg["headless"],"fixture_mode":__import__("os").environ.get("TW_VERIFICATION_FIXTURE","none")},
-          "ux_strategy":cfg.get("ux"),"cell_plan":cell_plan,"check_plan":check_plan,"cells":cells,"snapshots":snapshots,"occurrences":occurrences,"checks":checks,"run_gaps":run_gaps,"blocked_origins":sorted(run_blocked_origins)}
+          "ux_strategy":cfg.get("ux"),"app_revision":dict(cfg["app_revision"]),
+          "cell_plan":cell_plan,"check_plan":check_plan,"cells":cells,"snapshots":snapshots,"occurrences":occurrences,"checks":checks,"run_gaps":run_gaps,"blocked_origins":sorted(run_blocked_origins)}
     finalize(root,data,cfg)
     log.append("run_completed",input_hash=config_hash,evidence=["report.json","manifest.json","proposals.json"],
                outcome="SUCCEEDED" if data["gate"]["exit_code"]==0 else "FAILED",state="finished")

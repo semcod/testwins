@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "ticketId": "ticket-025",
+  "title": "Bind report evidence to the tested application revision (TW-082-02)",
+  "owner": "cline",
+  "workstream": "integration",
+  "status": "IN_PROGRESS",
+  "phase": "EDIT",
+  "externalId": "TW-082-02",
+  "baseBranch": "ticket/024-typed-report-sdk",
+  "allowedPaths": [
+    "project/ticket-025/**",
+    "testwins/config.py",
+    "testwins/runner.py",
+    "testwins/gate.py",
+    "testwins/reporting.py",
+    "testwins/reports.py",
+    "testwins/schemas/**",
+    "tools/report_schemas.py",
+    "tests/test_app_revision.py",
+    "docs/information/report-sdk.md"
+  ]
+}

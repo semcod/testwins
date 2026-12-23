@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "ticketId": "ticket-024",
+  "title": "Typed public report SDK (TW-082-01)",
+  "owner": "cline",
+  "workstream": "integration",
+  "status": "IN_PROGRESS",
+  "phase": "EDIT",
+  "externalId": "TW-082-01",
+  "allowedPaths": [
+    "project/ticket-024/**",
+    "testwins/reports.py",
+    "testwins/schemas/**",
+    "testwins/__init__.py",
+    "testwins/gate.py",
+    "testwins/verification.py",
+    "tests/test_reports.py",
+    "pyproject.toml",
+    "MANIFEST.in"
+  ]
+}

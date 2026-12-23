@@ -1,0 +1,51 @@
+{
+  "$id": "testwins.gate/v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "blocked_checks": {
+      "type": "integer"
+    },
+    "exit_code": {
+      "type": "integer"
+    },
+    "expected_checks": {
+      "type": "integer"
+    },
+    "failed_checks": {
+      "type": "integer"
+    },
+    "passed_checks": {
+      "type": "integer"
+    },
+    "reasons": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "schema": {
+      "const": "testwins.gate/v1",
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "status",
+    "exit_code",
+    "expected_checks",
+    "passed_checks",
+    "failed_checks",
+    "blocked_checks",
+    "reasons",
+    "scope"
+  ],
+  "title": "testwins.gate/v1",
+  "type": "object"
+}

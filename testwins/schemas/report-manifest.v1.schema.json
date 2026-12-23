@@ -1,0 +1,313 @@
+{
+  "$id": "testwins.report-manifest/v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "app_revision": {
+      "oneOf": [
+        {
+          "additionalProperties": true,
+          "properties": {
+            "kind": {
+              "type": "string"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "revision": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "assessment": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "authority": {
+      "type": "string"
+    },
+    "business_result": {
+      "oneOf": [
+        {
+          "additionalProperties": true,
+          "properties": {
+            "digest": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "fields": {
+              "items": {
+                "additionalProperties": true,
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "matched": {
+                    "oneOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "observed": {
+                    "type": "object"
+                  },
+                  "selector": {
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "stage": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "selector",
+                  "status"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "coverage": {
+      "oneOf": [
+        {
+          "additionalProperties": true,
+          "properties": {
+            "expected_cells": {
+              "type": "integer"
+            },
+            "incomplete_cells": {
+              "type": "integer"
+            },
+            "observed_cells": {
+              "type": "integer"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "state": {
+              "type": "string"
+            },
+            "unit": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "expected_cells",
+            "observed_cells",
+            "incomplete_cells",
+            "state",
+            "unit",
+            "scope"
+          ],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "bytes": {
+            "type": "integer"
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "sha256",
+          "bytes"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "evidence_descriptor": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "execution_id": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "gate": {
+      "oneOf": [
+        {
+          "$id": "testwins.gate/v1",
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": true,
+          "properties": {
+            "blocked_checks": {
+              "type": "integer"
+            },
+            "exit_code": {
+              "type": "integer"
+            },
+            "expected_checks": {
+              "type": "integer"
+            },
+            "failed_checks": {
+              "type": "integer"
+            },
+            "passed_checks": {
+              "type": "integer"
+            },
+            "reasons": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "schema": {
+              "const": "testwins.gate/v1",
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "schema",
+            "status",
+            "exit_code",
+            "expected_checks",
+            "passed_checks",
+            "failed_checks",
+            "blocked_checks",
+            "reasons",
+            "scope"
+          ],
+          "title": "testwins.gate/v1",
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "redaction": {
+      "type": "object"
+    },
+    "report": {
+      "type": "string"
+    },
+    "report_sha256": {
+      "type": "string"
+    },
+    "schema": {
+      "const": "testwins.report-manifest/v1",
+      "type": "string"
+    },
+    "wellmanifest_docs": {
+      "type": "object"
+    },
+    "wellmanifest_logs": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "authority",
+    "report",
+    "report_sha256"
+  ],
+  "title": "testwins.report-manifest/v1",
+  "type": "object"
+}

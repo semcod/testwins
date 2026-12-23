@@ -1,0 +1,26 @@
+schema: testwins.scenario/v1
+id: cart-total
+# One declared scenario compiled into the three contracts Testwins already runs.
+# A scenario id groups receipts; it is not an execution id and grants no authority.
+steps:
+  - id: open-cart
+    web:
+      path: /cart
+      action: assert
+      selector: '#total'
+      expect: {kind: visible, selector: '#total'}
+    cli:
+      command: ['python', '-m', 'demo', 'cart']
+      steps:
+        - {action: expect, value: 'Total:'}
+        - {action: eof}
+    api:
+      path: /v1/cart
+      method: GET
+      expect: {status: 200, json_min_length: {'/items': 1}}
+  - id: pay
+    api:
+      path: /v1/cart/pay
+      method: POST
+      allow_mutation: true
+      expect: {status: 201}

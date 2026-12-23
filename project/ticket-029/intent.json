@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "ticketId": "ticket-029",
+  "title": "Reference VUI transcripts and comparison (TW-082-05)",
+  "owner": "cline",
+  "workstream": "integration",
+  "status": "IN_PROGRESS",
+  "phase": "EDIT",
+  "externalId": "TW-082-05",
+  "baseBranch": "ticket/028-execution-evidence",
+  "allowedPaths": [
+    "project/ticket-029/**",
+    "testwins/vui.py",
+    "testwins/cli.py",
+    "testwins/reports.py",
+    "testwins/schemas/**",
+    "tests/test_vui.py",
+    "tests/test_reports.py",
+    "docs/information/vui-transcripts.md",
+    "docs/README.md"
+  ]
+}

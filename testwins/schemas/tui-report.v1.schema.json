@@ -1,0 +1,76 @@
+{
+  "$id": "testwins.tui-report/v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "boxes": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "cols": {
+      "type": "integer"
+    },
+    "exit_code": {
+      "type": "integer"
+    },
+    "findings": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule",
+          "severity",
+          "message"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "lines": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "matched_text": {
+      "type": "object"
+    },
+    "missing_text": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "rows": {
+      "type": "integer"
+    },
+    "schema": {
+      "const": "testwins.tui-report/v1",
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "status",
+    "exit_code",
+    "cols",
+    "rows"
+  ],
+  "title": "testwins.tui-report/v1",
+  "type": "object"
+}

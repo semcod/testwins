@@ -1,0 +1,600 @@
+{
+  "$id": "testwins.report/v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "app_revision": {
+      "oneOf": [
+        {
+          "additionalProperties": true,
+          "properties": {
+            "kind": {
+              "type": "string"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "revision": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "business_result": {
+      "oneOf": [
+        {
+          "additionalProperties": true,
+          "properties": {
+            "digest": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "fields": {
+              "items": {
+                "additionalProperties": true,
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "matched": {
+                    "oneOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "observed": {
+                    "type": "object"
+                  },
+                  "selector": {
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "stage": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "selector",
+                  "status"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cell_plan": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "cells": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "browser": {
+            "type": "string"
+          },
+          "candidates": {
+            "type": "integer"
+          },
+          "complete": {
+            "type": "boolean"
+          },
+          "confirmed": {
+            "type": "integer"
+          },
+          "device": {
+            "type": "string"
+          },
+          "errors": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "expected_scenes": {
+            "type": "integer"
+          },
+          "failed_checks": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "observed_scenes": {
+            "type": "integer"
+          },
+          "performance_failures": {
+            "type": "integer"
+          },
+          "scope_gaps": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "status": {
+            "type": "string"
+          },
+          "transport": {
+            "type": "string"
+          },
+          "version": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "browser",
+          "device",
+          "transport",
+          "status",
+          "complete",
+          "observed_scenes",
+          "expected_scenes",
+          "confirmed",
+          "candidates",
+          "failed_checks",
+          "performance_failures"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "check_plan": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "checks": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "after": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "before": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cell": {
+            "type": "string"
+          },
+          "download": {
+            "oneOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "download_evidence": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "exception_type": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "repeat": {
+            "type": "integer"
+          },
+          "scene": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "step": {
+            "type": "string"
+          },
+          "ux": {
+            "type": "object"
+          },
+          "ux_evidence": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ux_required": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "cell",
+          "repeat",
+          "scene",
+          "step",
+          "status"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "config_hash": {
+      "type": "string"
+    },
+    "coverage": {
+      "oneOf": [
+        {
+          "additionalProperties": true,
+          "properties": {
+            "expected_cells": {
+              "type": "integer"
+            },
+            "incomplete_cells": {
+              "type": "integer"
+            },
+            "observed_cells": {
+              "type": "integer"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "state": {
+              "type": "string"
+            },
+            "unit": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "expected_cells",
+            "observed_cells",
+            "incomplete_cells",
+            "state",
+            "unit",
+            "scope"
+          ],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "object"
+    },
+    "execution_id": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "findings": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "confidence": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "occurrences": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "reproduced_cells": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "selectors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "severity": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "suppression": {
+            "oneOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "rule",
+          "title",
+          "message",
+          "selectors",
+          "severity",
+          "stage",
+          "status",
+          "confidence",
+          "reproduced_cells"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "gate": {
+      "oneOf": [
+        {
+          "$id": "testwins.gate/v1",
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": true,
+          "properties": {
+            "blocked_checks": {
+              "type": "integer"
+            },
+            "exit_code": {
+              "type": "integer"
+            },
+            "expected_checks": {
+              "type": "integer"
+            },
+            "failed_checks": {
+              "type": "integer"
+            },
+            "passed_checks": {
+              "type": "integer"
+            },
+            "reasons": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "schema": {
+              "const": "testwins.gate/v1",
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "schema",
+            "status",
+            "exit_code",
+            "expected_checks",
+            "passed_checks",
+            "failed_checks",
+            "blocked_checks",
+            "reasons",
+            "scope"
+          ],
+          "title": "testwins.gate/v1",
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "matrix": {
+      "type": "string"
+    },
+    "observation_stability": {
+      "type": "object"
+    },
+    "overlay_observations": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "project": {
+      "type": "string"
+    },
+    "run_gaps": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "schema": {
+      "const": "testwins.report/v1",
+      "type": "string"
+    },
+    "snapshots": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "sticky_observations": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "summary": {
+      "oneOf": [
+        {
+          "additionalProperties": true,
+          "properties": {
+            "candidate": {
+              "type": "integer"
+            },
+            "confirmed": {
+              "type": "integer"
+            },
+            "suppressed": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "confirmed",
+            "candidate",
+            "suppressed"
+          ],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tool_version": {
+      "type": "string"
+    },
+    "ux_strategy": {}
+  },
+  "required": [
+    "schema",
+    "run_id",
+    "created",
+    "project",
+    "tool_version",
+    "config_hash",
+    "matrix"
+  ],
+  "title": "testwins.report/v1",
+  "type": "object"
+}

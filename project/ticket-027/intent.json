@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "ticketId": "ticket-027",
+  "title": "Shared WEB/CLI/API scenario compiled to native contracts (TW-082-04)",
+  "owner": "cline",
+  "workstream": "integration",
+  "status": "IN_PROGRESS",
+  "phase": "EDIT",
+  "externalId": "TW-082-04",
+  "baseBranch": "ticket/026-business-result",
+  "allowedPaths": [
+    "project/ticket-027/**",
+    "testwins/shared_scenario.py",
+    "testwins/cli.py",
+    "tests/test_scenario.py",
+    "scenarios/shared.example.yaml",
+    "docs/information/shared-scenario.md",
+    "docs/README.md"
+  ]
+}
