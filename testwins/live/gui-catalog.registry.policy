@@ -1,0 +1,31 @@
+DOCUMENT TESTWINS_GUI_CATALOG
+VERSION 1
+LANGUAGE EN
+MODE STRICT
+PURPOSE "Declarative Policy DSL v1.1 registry rules for semcod/testwins GUI catalog"
+POLICY "wellmanifest.registry/policy/v1"
+
+SOURCE GUI_CLASSES
+  KIND = "poa-process"
+  ADAPTER = "json-entries@v1"
+  COLLECTION_KEY = "classes"
+  ROOTS = ["testwins/live/catalog.json"]
+  SYMLINKS = "forbid"
+  PIN_MODE = "content-sha256"
+END
+
+PROJECTION GUI_CLASSES_V1
+  SCHEMA = "wellmanifest.poa/registry/v1"
+  FORMAT = "repo-json@1"
+  OUTPUT = "testwins/live/generated/gui-classes.projection.json"
+  ALSO_EMIT = ["toon@1"]
+  SORT_BY = ["id"]
+END
+
+RULE REG-SEC-001 TYPE FORBIDDEN
+WHEN ENTRY.HAS_SECRET_LITERAL = TRUE OR ENTRY.IS_SYMLINK = TRUE
+FORBID INCLUDE
+
+RULE REG-GUI-001 TYPE REQUIRED
+WHEN ENTRY.ID != "" AND ENTRY.GROUP != "" AND ENTRY.DETECTION != ""
+DO INCLUDE TARGET = GUI_CLASSES_V1
