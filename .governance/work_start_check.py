@@ -852,6 +852,32 @@ def verify_bootstrap_files(root, files, managed):
             raise ObservationError("Bootstrap payload changed or is not installed")
 
 
+def bootstrap_prior_reservation(root, head, common):
+    """Admit no counter, or one that the committed ticket carriers already cover.
+
+    A native allocation always reserves an ID above every committed carrier.
+    A counter at or below the highest carrier at HEAD is therefore older than
+    this adoption, and the allocator still reserves above both. Any higher,
+    malformed or linked counter keeps the first-allocation refusal.
+    """
+    path = Path(common) / "new-project-ticket-high-water"
+    if not path.exists() and not path.is_symlink():
+        return None
+    if path.is_symlink() or not path.is_file():
+        raise ObservationError("Bootstrap ticket counter is not a regular file")
+    raw = path.read_bytes()
+    if not re.fullmatch(rb"[0-9]{1,18}\n?", raw):
+        raise ObservationError("Bootstrap ticket counter is not a decimal ticket number")
+    names = git(root, "ls-tree", "-r", "--name-only", "-z", head, "--", "project").split("\0")
+    carriers = [int(match.group(1)) for name in names
+                if (match := re.match(r"project/ticket-([0-9]{3,})/", name))]
+    if int(raw) > max(carriers, default=-1):
+        raise ObservationError(
+            "Bootstrap acknowledgement is first-allocation only: the clone's ticket counter "
+            "is above every ticket committed at HEAD")
+    return raw
+
+
 def bootstrap_owned_paths(root, manifest, expected_digest):
     """A first allocator may acknowledge only exact installer-owned bytes.
 
@@ -868,9 +894,7 @@ def bootstrap_owned_paths(root, manifest, expected_digest):
     head = git(root, "rev-parse", "HEAD").strip()
     common = git(root, "rev-parse", "--path-format=absolute", "--git-common-dir").strip()
     validate_bootstrap_receipt(root, receipt, head, common)
-    high_water = Path(common) / "new-project-ticket-high-water"
-    if high_water.exists() or high_water.is_symlink():
-        raise ObservationError("Bootstrap acknowledgement is first-allocation only")
+    reservation = bootstrap_prior_reservation(root, head, common)
     historical_refs = bootstrap_historical_refs(root, head)
     preserved_noncanonical = receipt.get("preservedNoncanonicalWorktrees")
     preserved_worktrees = bootstrap_preserved_worktrees(
@@ -887,7 +911,7 @@ def bootstrap_owned_paths(root, manifest, expected_digest):
             or bootstrap_preserved_worktrees(
                 root, head, preserved_noncanonical=preserved_noncanonical,
             ) != preserved_worktrees
-            or high_water.exists() or high_water.is_symlink()):
+            or bootstrap_prior_reservation(root, head, common) != reservation):
         raise ObservationError("Bootstrap allocation state changed during observation")
     _, final_digest, final_dirty = dirty_observation(root)
     if final_digest != expected_digest or final_dirty != dirty:
