@@ -51,8 +51,8 @@ testwins = ["*.js", "*.json", "resources/axe.min.js", "resources/**/*", "live/*.
 "*" = ["*.pyc", "*.pyo", "**/__pycache__/*"]
 
 [tool.wellmanifest]
-standard = "0.20.183"
-revision = "4aa1e46cde7cfbb7bbb76f6a48717d3164cee8c5"
+standard = "0.20.187"
+revision = "e7895913f0be893087defc5517ccdee5f36a7b0f"
 gate = "project/governance-check.sh"
 
 [tool.pytest.ini_options]

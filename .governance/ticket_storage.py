@@ -137,14 +137,16 @@ def invoke(root, pin, *args, content=None):
 
 
 SAFE_SCOPE_TEXT = re.compile(r"[A-Za-z0-9._*/-]{1,160}")
+# One plain sentence without machine-local absolute paths or control characters.
+SAFE_REASON_TEXT = re.compile(r"(?!/)(?!.*[ '(:]/)[A-Za-z0-9 .,:;'()_*/-]{1,240}")
 
 
 class ScopeOwnershipError(ValueError):
     """Rejected scope whose message is safe to print: caller patterns and workstream names only."""
 
 
-def _safe(value):
-    return value if SAFE_SCOPE_TEXT.fullmatch(value) else "<redacted>"
+def _safe(value, allowed=SAFE_SCOPE_TEXT):
+    return value if allowed.fullmatch(value) else "<redacted>"
 
 
 def integration_required_violations(manifest, workstream, scope):
@@ -236,7 +238,10 @@ def scoped_paths(root, workstream, paths, bootstrap_adoption_digest=None):
         from work_start_check import ObservationError, bootstrap_owned_paths
         try:
             bootstrap = bootstrap_owned_paths(Path(root), manifest, bootstrap_adoption_digest)
-        except (ObservationError, OSError, ValueError) as error:
+        except ObservationError as error:
+            raise ScopeOwnershipError(
+                f'bootstrap adoption ownership evidence unavailable: {_safe(str(error), SAFE_REASON_TEXT)}') from error
+        except (OSError, ValueError) as error:
             raise ScopeOwnershipError('bootstrap adoption ownership evidence unavailable') from error
     unowned = [path for path in scope if not any(pattern_covered_by(path, owner) for owner in owned)]
     if (unowned and bootstrap_adoption_digest is not None
