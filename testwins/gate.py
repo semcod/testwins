@@ -61,12 +61,22 @@ def evaluate(report: Any) -> dict:
     if report.get('coverage',{}).get('state')!='complete' or any(not c.get('complete') for c in cells):incomplete.append('incomplete_observation_scope')
     if report.get('run_gaps'):incomplete.append('run_gaps')
     if report.get('summary',{}).get('confirmed',0):failures.append('confirmed_visual_violation')
+    repeats_seen=[
+        row.get('repeat')
+        for row in (*plan,*checks,*(report.get('snapshots') or ()))
+        if isinstance(row,dict) and type(row.get('repeat')) is int and row.get('repeat')>0
+    ]
+    confirmation_possible=(max(repeats_seen)>=2) if repeats_seen else True
+    summary=report.get('summary') or {}
+    unconfirmable_visual=(not confirmation_possible and isinstance(summary,dict) and bool(summary.get('candidate',0)))
     performance=[s['performance'] for s in report.get('snapshots',[]) if s.get('performance')]
     if any(x.get('status')=='incomplete' for x in performance):incomplete.append('performance_not_observed')
     if any(x.get('status')=='failed' for x in performance):failures.append('performance_budget_failed')
-    status='incomplete' if incomplete else 'failed' if failures else 'passed'
+    reasons=incomplete+failures+(['visual_confirmation_impossible'] if unconfirmable_visual else [])
+    status='incomplete' if incomplete or (unconfirmable_visual and not failures) else 'failed' if failures else 'passed'
     return {'schema':'testwins.gate/v1','status':status,'exit_code':{'passed':0,'failed':1,'incomplete':2}[status],
             'expected_checks':len(plan),'passed_checks':counts['passed'],'failed_checks':counts['failed'],
             'blocked_checks':sum(v for k,v in counts.items() if k not in ('passed','failed')),
-            'reasons':sorted(set(incomplete+failures)),
-            'scope':'all planned mandatory UI assertions, declared budgets and configured visual observations; not universal application correctness'}
+            'reasons':sorted(set(reasons)),
+            'scope':'all planned mandatory UI assertions, declared budgets and configured visual observations; not universal application correctness',
+            'confirmation_possible':confirmation_possible}
