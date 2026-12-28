@@ -61,14 +61,34 @@ def evaluate(report: Any) -> dict:
     if report.get('coverage',{}).get('state')!='complete' or any(not c.get('complete') for c in cells):incomplete.append('incomplete_observation_scope')
     if report.get('run_gaps'):incomplete.append('run_gaps')
     if report.get('summary',{}).get('confirmed',0):failures.append('confirmed_visual_violation')
-    repeats_seen=[
-        row.get('repeat')
-        for row in (*plan,*checks,*(report.get('snapshots') or ()))
-        if isinstance(row,dict) and type(row.get('repeat')) is int and row.get('repeat')>0
-    ]
-    confirmation_possible=(max(repeats_seen)>=2) if repeats_seen else True
-    summary=report.get('summary') or {}
-    unconfirmable_visual=(not confirmation_possible and isinstance(summary,dict) and bool(summary.get('candidate',0)))
+    cell_repeats: dict[str, set[int]] = {}
+    if isinstance(cell_plan, list):
+        for cid in cell_plan:
+            if isinstance(cid, str) and cid:
+                cell_repeats.setdefault(cid, set())
+    unscoped_repeats: set[int] = set()
+    for row in (*plan, *checks, *(report.get('snapshots') or ())):
+        if isinstance(row, dict) and type(row.get('repeat')) is int and row.get('repeat') > 0:
+            cid = row.get('cell')
+            if not (isinstance(cid, str) and cid):
+                meta = row.get('meta')
+                if isinstance(meta, dict) and meta.get('browser') and meta.get('device'):
+                    cid = f"{meta['browser']}-{meta['device']}"
+                else:
+                    cid = None
+            if cid is not None:
+                cell_repeats.setdefault(cid, set()).add(row['repeat'])
+            else:
+                unscoped_repeats.add(row['repeat'])
+    cells_with_data = [rs for rs in cell_repeats.values() if rs]
+    if cells_with_data:
+        confirmation_possible = all(len(rs) >= 2 for rs in cells_with_data)
+    elif unscoped_repeats:
+        confirmation_possible = len(unscoped_repeats) >= 2
+    else:
+        confirmation_possible = True
+    summary = report.get('summary') or {}
+    unconfirmable_visual = (not confirmation_possible and isinstance(summary, dict) and bool(summary.get('candidate', 0)))
     performance=[s['performance'] for s in report.get('snapshots',[]) if s.get('performance')]
     if any(x.get('status')=='incomplete' for x in performance):incomplete.append('performance_not_observed')
     if any(x.get('status')=='failed' for x in performance):failures.append('performance_budget_failed')

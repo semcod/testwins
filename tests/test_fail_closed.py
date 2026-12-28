@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 from testwins.config import load
+from testwins.gate import evaluate
 from testwins.reporting import finalize
 
 def data():
@@ -103,3 +104,53 @@ def test_single_repeat_without_candidates_marks_confirmation_impossible(tmp_path
     assert 'confirmation_possible: false' in (tmp_path / 'REPORT.md').read_text()
     assert 'confirmation_possible: false' in (tmp_path / 'index.html').read_text()
     assert 'name="confirmation_possible" value="false"' in (tmp_path / 'junit.xml').read_text()
+
+
+def test_mixed_cell_single_repeat_blocks_silent_pass_with_candidate():
+    report = {
+        'schema': 'testwins.report/v1',
+        'app_revision': {'required': True, 'revision': 'rev-1'},
+        'business_result': {'required': True, 'status': 'matched', 'fields': []},
+        'cell_plan': ['cell-A', 'cell-B'],
+        'cells': [{'id': 'cell-A', 'complete': True}, {'id': 'cell-B', 'complete': True}],
+        'check_plan': [
+            {'cell': 'cell-A', 'repeat': 1, 'scene': 'home', 'step': 'open'},
+            {'cell': 'cell-A', 'repeat': 2, 'scene': 'home', 'step': 'open'},
+            {'cell': 'cell-B', 'repeat': 1, 'scene': 'home', 'step': 'open'},
+        ],
+        'checks': [
+            {'cell': 'cell-A', 'repeat': 1, 'scene': 'home', 'step': 'open', 'status': 'passed'},
+            {'cell': 'cell-A', 'repeat': 2, 'scene': 'home', 'step': 'open', 'status': 'passed'},
+            {'cell': 'cell-B', 'repeat': 1, 'scene': 'home', 'step': 'open', 'status': 'passed'},
+        ],
+        'coverage': {'state': 'complete'},
+        'run_gaps': [],
+        'summary': {'candidate': 1, 'confirmed': 0, 'suppressed': 0},
+        'snapshots': [{'cell': 'cell-B', 'repeat': 1, 'scene': 'home', 'step': 'open'}],
+    }
+    result = evaluate(report)
+    assert result['confirmation_possible'] is False
+    assert result['status'] == 'incomplete'
+    assert result['exit_code'] == 2
+    assert 'visual_confirmation_impossible' in result['reasons']
+
+
+def test_lone_repeat_index_2_is_not_two_observations():
+    report = {
+        'schema': 'testwins.report/v1',
+        'app_revision': {'required': True, 'revision': 'rev-1'},
+        'business_result': {'required': True, 'status': 'matched', 'fields': []},
+        'cell_plan': ['chromium-desktop'],
+        'cells': [{'id': 'chromium-desktop', 'complete': True}],
+        'check_plan': [{'cell': 'chromium-desktop', 'repeat': 2, 'scene': 'home', 'step': 'open'}],
+        'checks': [{'cell': 'chromium-desktop', 'repeat': 2, 'scene': 'home', 'step': 'open', 'status': 'passed'}],
+        'coverage': {'state': 'complete'},
+        'run_gaps': [],
+        'summary': {'candidate': 1, 'confirmed': 0, 'suppressed': 0},
+        'snapshots': [{'meta': {'browser': 'chromium', 'device': 'desktop'}, 'repeat': 2}],
+    }
+    result = evaluate(report)
+    assert result['confirmation_possible'] is False
+    assert result['status'] == 'incomplete'
+    assert result['exit_code'] == 2
+    assert 'visual_confirmation_impossible' in result['reasons']
