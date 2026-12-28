@@ -152,9 +152,11 @@ def representative(f: dict,d: dict) -> dict:
 def markdown(root: Path,d: dict) -> None:
     lines=[f"# Testwins — {d['project']}","",f"Run: `{d['run_id']}`", "",
            f"Powtarzalne naruszenia: **{d['summary']['confirmed']}**; kandydaci: **{d['summary']['candidate']}**; "
-           f"niepełne komórki: **{d['coverage']['incomplete_cells']}/{d['coverage']['expected_cells']}**.","",
-           "## Macierz","","| Przeglądarka | Urządzenie | Transport | Stan | Naruszenia | Kandydaci |",
-           "|---|---|---|---|---:|---:|"]
+           f"niepełne komórki: **{d['coverage']['incomplete_cells']}/{d['coverage']['expected_cells']}**.","",]
+    if d['gate'].get('confirmation_possible') is False:
+        lines += ["> **Uwaga:** `capture.repeats < 2` — potwierdzenie powtarzalności znalezisk wizualnych było niemożliwe (`confirmation_possible: false`).",""]
+    lines += ["## Macierz","","| Przeglądarka | Urządzenie | Transport | Stan | Naruszenia | Kandydaci |",
+              "|---|---|---|---|---:|---:|"]
     for c in d["cells"]:lines.append(f"| {c['browser']} | {c['device']} | {c['transport']} | {c['status']} | {c['confirmed']} | {c['candidates']} |")
     lines += ['', stability_text(d), '', overlay_text(d), '', sticky_text(d), '']
     lines += ["", "## Bramka obowiązkowych kontraktów", "", f"Wynik: **{d['gate']['status']}**, kod wyjścia: {d['gate']['exit_code']}.",
@@ -219,6 +221,9 @@ def junit(root: Path,d: dict) -> None:
         elif c['status']!='passed':ET.SubElement(test,'error',message='Mandatory step blocked or not executed')
     # Anchor gate inconsistencies, including empty or missing matrices.
     test=ET.SubElement(suite,'testcase',name='mandatory-gate',classname='execution.gate')
+    if d['gate'].get('confirmation_possible') is False:
+        props=ET.SubElement(test,'properties')
+        ET.SubElement(props,'property',name='confirmation_possible',value='false')
     if d['gate']['exit_code']:
         ET.SubElement(test,'error' if d['gate']['exit_code']==2 else 'failure',message=d['gate']['status']).text=json.dumps(d['gate']['reasons'])
     suite.set('tests',str(len(suite)))
@@ -257,6 +262,7 @@ def html_report(root: Path,d: dict) -> None:
 :root{{color-scheme:light dark}}body{{font:16px/1.55 system-ui,sans-serif;max-width:1180px;margin:40px auto;padding:0 24px;background:#101622;color:#e1e7ef}}a{{color:#83c7ff}}h1{{font-size:42px;letter-spacing:-1px;margin:8px 0}}.eyebrow{{letter-spacing:3px;font-size:12px;color:#99abc4}}.lead{{max-width:900px;color:#bac6d6}}.metrics{{display:flex;gap:16px;flex-wrap:wrap;margin:28px 0}}.metric{{border:1px solid #35455c;border-radius:12px;padding:20px 28px;min-width:160px}}.metric b{{display:block;font-size:34px}}table{{width:100%;border-collapse:collapse;overflow:auto}}th,td{{padding:13px 10px;text-align:left;border-bottom:1px solid #344155}}small{{display:block;color:#9dadbf;font-size:12px}}.failed,.confirmed{{color:#ff8c9d}}.candidate,.incomplete{{color:#f4c379}}.observed,.suppressed{{color:#99d9c0}}.finding{{margin:14px 0;border:1px solid #35455c;border-radius:10px;padding:18px}}summary{{cursor:pointer;font-weight:600}}.badge{{font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-right:10px}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;background:#1c2636;padding:14px}}img{{max-width:100%;max-height:700px;object-fit:contain;object-position:left top}}input{{box-sizing:border-box;width:100%;padding:14px;font:inherit;border:1px solid #536680;border-radius:8px;background:#182234;color:inherit}}footer{{margin:40px 0;color:#a6b7ca;font-size:13px}}.scroll{{overflow-x:auto}}@media(max-width:600px){{h1{{font-size:30px}}body{{padding:0 14px}}.metric{{flex:1;min-width:100px;padding:12px}}}}
 </style><div class="eyebrow">TESTWINS / EVIDENCE FIRST</div><h1>{e(d['project'])}</h1><p class="lead">Powtarzalne naruszenia reguł, kandydaci do oceny i jawne luki pokrycia. Brak znalezionych błędów nie oznacza pełnej poprawności aplikacji.</p><small>{e(d['run_id'])}</small>
 <div class="metrics"><div class="metric"><b>{d['summary']['confirmed']}</b>powtarzalnych naruszeń</div><div class="metric"><b>{d['summary']['candidate']}</b>kandydatów do oceny</div><div class="metric"><b>{d['coverage']['incomplete_cells']} / {d['coverage']['expected_cells']}</b>niepełnych komórek</div></div>
+{"<p class='incomplete'><strong>Uwaga:</strong> <code>capture.repeats &lt; 2</code> — potwierdzenie powtarzalności znalezisk wizualnych było niemożliwe (<code>confirmation_possible: false</code>).</p>" if d['gate'].get('confirmation_possible') is False else ""}
 <p><a href="REPORT.md">Raport Markdown</a> · <a href="report.json">JSON</a> · <a href="matrix.csv">Macierz CSV</a> · <a href="proposals.json">Propozycje Planfile</a> · <a href="manifest.json">Manifest dowodów</a></p>
 <h2>Macierz wykonania</h2><div class="scroll"><table><thead><tr><th>Browser / version</th><th>Device</th><th>Transport</th><th>Status</th><th>Confirmed</th><th>Candidates</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <p>{e(stability_text(d))}</p><p>{e(overlay_text(d))}</p><p>{e(sticky_text(d))}</p>

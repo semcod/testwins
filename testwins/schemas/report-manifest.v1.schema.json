@@ -234,6 +234,9 @@
             "blocked_checks": {
               "type": "integer"
             },
+            "confirmation_possible": {
+              "type": "boolean"
+            },
             "exit_code": {
               "type": "integer"
             },

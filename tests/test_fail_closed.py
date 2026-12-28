@@ -46,3 +46,60 @@ def test_focused_fully_clipped_control_is_not_a_clean_visual_audit(tmp_path):
     assert r['coverage']['state'] == 'incomplete'
     assert r['gate']['status'] == 'incomplete'
     assert r['cells'][0]['scope_gaps'][0]['selector'] == '#action'
+
+
+def test_single_repeat_with_visual_candidate_cannot_pass_silently(tmp_path):
+    (tmp_path / 'a.png').write_bytes(b'\x89PNG\r\n\x1a\n')
+    (tmp_path / 'a.json').write_text('{}')
+    cfg = load()
+    cfg['matrix'] = 'chromium'
+    cfg['devices'] = {'desktop': cfg['devices']['desktop']}
+    cfg['routes'] = []
+    cfg['journeys'] = [{'id': 'flow', 'path': '/', 'steps': [{'id': 'open', 'action': 'wait'}]}]
+    cfg['capture']['repeats'] = 1
+    r = data()
+    r['cells'][0].update(errors=[], observed_scenes=1, expected_scenes=1)
+    r['checks'] = [{'cell': 'chromium-desktop', 'repeat': 1, 'scene': 'flow', 'step': 'open', 'status': 'passed'}]
+    r['snapshots'] = [{
+        'meta': {'browser': 'chromium', 'device': 'desktop', 'viewport_profile': {'width': 1280, 'height': 720}},
+        'repeat': 1, 'gaps': [],
+    }]
+    r['occurrences'] = [{
+        'fingerprint': 'fp-overflow', 'rule': 'TW-VIEWPORT-OVERFLOW', 'title': 'Overflow',
+        'message': 'Horizontal overflow', 'selectors': ['body'], 'severity': 'high', 'stage': '/',
+        'confidence': 0.9, 'cell': 'chromium-desktop', 'repeat': 1, 'evidence': ['a.png', 'a.json'],
+        'rects': [{'x': 0, 'y': 0, 'width': 1500, 'height': 100}], 'details': {}, 'stable': True, 'candidate': False,
+    }]
+    finalize(tmp_path, r, cfg)
+    assert r['summary']['confirmed'] == 0
+    assert r['summary']['candidate'] == 1
+    assert r['gate']['confirmation_possible'] is False
+    assert r['gate']['status'] == 'incomplete'
+    assert r['gate']['exit_code'] == 2
+    assert 'visual_confirmation_impossible' in r['gate']['reasons']
+    assert json.loads((tmp_path / 'manifest.json').read_text())['assessment'] == 'incomplete'
+    assert 'confirmation_possible: false' in (tmp_path / 'REPORT.md').read_text()
+    assert 'confirmation_possible: false' in (tmp_path / 'index.html').read_text()
+    assert 'name="confirmation_possible" value="false"' in (tmp_path / 'junit.xml').read_text()
+
+
+def test_single_repeat_without_candidates_marks_confirmation_impossible(tmp_path):
+    cfg = load()
+    cfg['matrix'] = 'chromium'
+    cfg['devices'] = {'desktop': cfg['devices']['desktop']}
+    cfg['routes'] = []
+    cfg['journeys'] = [{'id': 'flow', 'path': '/', 'steps': [{'id': 'open', 'action': 'wait'}]}]
+    cfg['capture']['repeats'] = 1
+    r = data()
+    r['cells'][0].update(errors=[], observed_scenes=1, expected_scenes=1)
+    r['checks'] = [{'cell': 'chromium-desktop', 'repeat': 1, 'scene': 'flow', 'step': 'open', 'status': 'passed'}]
+    r['snapshots'] = [{'meta': {'browser': 'chromium', 'device': 'desktop'}, 'repeat': 1, 'gaps': []}]
+    finalize(tmp_path, r, cfg)
+    assert r['summary']['confirmed'] == 0
+    assert r['summary']['candidate'] == 0
+    assert r['gate']['confirmation_possible'] is False
+    assert r['gate']['status'] == 'passed'
+    assert r['gate']['exit_code'] == 0
+    assert 'confirmation_possible: false' in (tmp_path / 'REPORT.md').read_text()
+    assert 'confirmation_possible: false' in (tmp_path / 'index.html').read_text()
+    assert 'name="confirmation_possible" value="false"' in (tmp_path / 'junit.xml').read_text()

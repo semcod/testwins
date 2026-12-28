@@ -226,6 +226,7 @@ class GateV1(ReportModel):
     blocked_checks: int
     reasons: tuple[str, ...]
     scope: str
+    confirmation_possible: bool = True
     unknown: Mapping[str, Any] = field(default_factory=dict, repr=False)
 
 
