@@ -11,7 +11,7 @@ import uuid
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from PIL import Image, ImageDraw
-from playwright.async_api import async_playwright, expect
+from playwright.async_api import Error as PlaywrightError, async_playwright, expect
 from . import __version__
 from .browser import launch, context_options
 from .config import MATRICES
@@ -365,9 +365,13 @@ async def run(cfg: dict, output: Path) -> Path:
                     if cfg["capture"]["freeze_animations"]:
                         try:
                             await page.add_style_tag(content="*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important;scroll-behavior:auto!important}")
-                        except Exception as exc:
-                            if "content security policy" not in str(exc).lower():
+                        except PlaywrightError as exc:
+                            message = str(exc).lower()
+                            if "content security policy" not in message or "style" not in message:
                                 raise
+                            cell.setdefault("screenshot_only_freezes", []).append(
+                                {"scene": scene["id"], "repeat": repeat}
+                            )
                             await page.emulate_media(reduced_motion="reduce")
                         await page.evaluate("() => { if(!window.__tw_instant){window.__tw_instant=true;const orig=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(a){if(a&&typeof a==='object'&&a.behavior==='smooth')a=Object.assign({},a,{behavior:'instant'});return orig.call(this,a);};} }")
                     await capture(page,cdp,bname,dname,device,version,transport,scene["id"]+"--initial",repeat,frame_ids=scene.get('frames',[]),blocked_origins=scene_blocked)
