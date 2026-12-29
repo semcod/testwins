@@ -182,11 +182,24 @@ def validate(cfg: dict) -> dict:
         if set(cfg[which])-set(sum(MATRICES.values(),[])):raise ValueError("unknown browser override")
         if not all(isinstance(x,str) and x for x in cfg[which].values()):raise ValueError("invalid browser override")
     for s in cfg["suppressions"]:
+        if not isinstance(s, dict):
+            raise ValueError("suppression entry must be a mapping")
         closed(s,{"rule","selector","route","reason","owner","expires"},"suppression")
         if not s.get("reason") or not s.get("owner") or not s.get("expires"):
             raise ValueError("suppressions need reason, owner and expiry")
-        from datetime import date
-        date.fromisoformat(str(s["expires"]))
+        from datetime import date, datetime
+        raw_expires = s["expires"]
+        if type(raw_expires) is date:
+            s["expires"] = raw_expires.isoformat()
+        elif isinstance(raw_expires, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw_expires):
+            try:
+                s["expires"] = date.fromisoformat(raw_expires).isoformat()
+            except ValueError as exc:
+                raise ValueError("suppression expires must be an ISO date (YYYY-MM-DD)") from exc
+        elif isinstance(raw_expires, datetime):
+            raise ValueError("suppression expires must be an ISO date (YYYY-MM-DD), not datetime")
+        else:
+            raise ValueError("suppression expires must be an ISO date (YYYY-MM-DD)")
     from .overlays import validate_overlays
     validate_overlays(cfg)
     from .frames import validate_frames
