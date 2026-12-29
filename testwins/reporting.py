@@ -17,6 +17,20 @@ def suppression_for(f: dict, rules: list[dict]) -> dict | None:
         if not fnmatch.fnmatchcase(f["stage"],rule.get("route","*")):continue
         pattern=rule.get("selector","*")
         if not any(s==pattern or fnmatch.fnmatchcase(s,pattern) for s in f["selectors"]):continue
+        if "covering" in rule:
+            cov_pat=rule["covering"]
+            raw_cov=[]
+            if "occurrences" in f:
+                for occ in f["occurrences"]:
+                    val=(occ.get("details") or {}).get("covering")
+                    if isinstance(val,list):raw_cov.extend(val)
+                    elif isinstance(val,str):raw_cov.append(val)
+            else:
+                val=(f.get("details") or {}).get("covering")
+                if isinstance(val,list):raw_cov.extend(val)
+                elif isinstance(val,str):raw_cov.append(val)
+            if not raw_cov or not all(isinstance(c,str) and (c==cov_pat or fnmatch.fnmatchcase(c,cov_pat)) for c in raw_cov):
+                continue
         return {k:str(v) for k,v in rule.items()}
     return None
 
@@ -187,9 +201,11 @@ def overlay_text(data: dict) -> str:
 def sticky_text(data: dict) -> str:
     observations = data.get('sticky_observations', [])
     hidden = sum(len(o['coverage']) for o in observations if o['state'] == 'active' and o['stable'])
+    controls = sum(len(o.get('control_coverage', [])) for o in observations if o['state'] == 'active' and o['stable'])
     invalid = sum(o['state'] == 'invalid' for o in observations)
-    return (f'Sticky regions: {hidden} stable text-range observations fully covered by declared opaque headers; '
-            f'{invalid} unverified contracts. Headings, fragment targets and controls remain checked. '
+    ctrl_part = f' and {controls} stable control observations' if controls else ''
+    return (f'Sticky regions: {hidden} stable text-range observations{ctrl_part} covered by declared opaque headers; '
+            f'{invalid} unverified contracts. Headings, fragment targets and focused controls remain checked. '
             'Scoped coverage evidence is retained in report.json and snapshots.') if observations else ''
 
 

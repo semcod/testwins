@@ -27,8 +27,13 @@ def detect(snapshot: dict, cfg: dict, device: dict) -> list[dict]:
         if key not in findings: findings[key] = f
     from .overlays import assess_overlays
     overlay_findings, intentional_coverage = assess_overlays(snapshot, cfg)
-    from .sticky import assess_sticky_regions
-    sticky_findings, hidden_text = assess_sticky_regions(snapshot, cfg)
+    from .sticky import assess_sticky_coverage
+    sticky_res = assess_sticky_coverage(snapshot, cfg)
+    sticky_findings = sticky_res["findings"]
+    hidden_text = sticky_res["hidden_text"]
+    partial_text_headers = sticky_res["partial_text_headers"]
+    for sel, items in sticky_res["control_coverage"].items():
+        intentional_coverage.setdefault(sel, []).extend(items)
     vp = snapshot["viewport"]
     if snapshot["document"]["width"] > vp["width"]+rules["clip_px"]:
         offenders = [n for n in snapshot["nodes"] if n["tag"] not in ("html","body")
@@ -74,6 +79,10 @@ def detect(snapshot: dict, cfg: dict, device: dict) -> list[dict]:
                     continue
                 u_ov = next((o for o in snapshot.get("overlays", []) if o.get("state") == "active" and (u["selector"] == o.get("overlay") or o.get("overlay") in u.get("ancestors", []))), None)
                 if u_ov and any(c["selector"] == t["selector"] or c["selector"] in t.get("ancestors", []) for c in u_ov.get("coverage", [])):
+                    continue
+                if i in partial_text_headers and any(u["selector"] == hdr or hdr in u.get("ancestors", []) for hdr in partial_text_headers[i]):
+                    continue
+                if j in partial_text_headers and any(t["selector"] == hdr or hdr in t.get("ancestors", []) for hdr in partial_text_headers[j]):
                     continue
                 overlap=intersection(r,u["visibleRect"])
                 fraction=area(overlap)/max(1,min(area(r),area(u["visibleRect"])))

@@ -1,0 +1,33 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-038",
+  "summary": "Support sticky partial coverage, controls, responsive devices, and covering suppressions (GITHUB-33)",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-038/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "tests/test_config.py",
+    "tests/test_reporting.py",
+    "tests/test_sticky.py",
+    "tests/test_sticky_browser.py",
+    "testwins/collector.js",
+    "testwins/config.py",
+    "testwins/detectors.py",
+    "testwins/reporting.py",
+    "testwins/runner.py",
+    "testwins/sticky.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}

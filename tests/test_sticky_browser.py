@@ -170,3 +170,69 @@ def test_frame_report_retains_evidence_and_invalid_contract_blocks_gate(tmp_path
     if not invalid: assert all(o['coverage'] for o in observations)
     assert 'Sticky regions:' in (root / 'REPORT.md').read_text()
     assert 'Sticky regions:' in (root / 'index.html').read_text()
+
+
+def test_opt_in_partial_and_controls_under_opaque_sticky_bar():
+    async def check(page):
+        # Partial text under opaque sticky bar: suppressed only vs header when allow_partial=True.
+        cfg = config()
+        cfg['sticky_regions'] = [dict(CONTRACT, allow_partial=True, allow_controls=True)]
+        await page.set_content(document(style='#old{height:auto;font-size:80px;line-height:80px}'))
+        await page.evaluate("scrollTo(0,55); document.querySelector('#content').insertAdjacentHTML('beforeend', '<p id=a style=\"position:absolute;top:300px\">Body A</p><p id=b style=\"position:absolute;top:300px\">Body B</p>')")
+        snap, findings = await observe(page, cfg)
+        assert any(c.get('partial') is True and c['selector'] == '#old' for c in snap['sticky_regions'][0]['coverage'])
+        assert not overlap(findings, '#old')
+        assert overlap(findings, '#a')
+
+        # Button occluded by opaque sticky bar: allowed with allow_controls=True.
+        await page.set_content(document('<button id="old" style="display:block;height:40px;font:20px/24px sans-serif">Month</button>'))
+        await page.evaluate('scrollTo(0,55)')
+        snap, findings = await observe(page, cfg)
+        assert any(c['selector'] == '#old' for c in snap['sticky_regions'][0]['control_coverage'])
+        assert not any(f['rule'] == 'TW-CONTROL-OCCLUDED' and '#old' in f['selectors'] for f in findings)
+        assert not overlap(findings, '#old')
+
+        # Headings remain protected even with allow_partial=True and allow_controls=True.
+        await page.set_content(document('<h2 id="old" style="height:40px">Previous heading</h2>'))
+        await page.evaluate('scrollTo(0,55)')
+        snap, findings = await observe(page, cfg)
+        assert overlap(findings, '#old')
+
+        # Transparent sticky bar STILL fails closed even with opt-in flags.
+        await page.set_content(document('<button id="old" style="display:block;height:40px">Month</button>', style='#toolbar{background:transparent}'))
+        await page.evaluate('scrollTo(0,55)')
+        snap, findings = await observe(page, cfg)
+        assert snap['sticky_regions'][0]['state'] == 'invalid'
+        assert any(f['rule'] == 'TW-STICKY-CONTRACT' for f in findings)
+    asyncio.run(browser_check(check))
+
+
+def test_responsive_sticky_region_scoped_by_devices(tmp_path):
+    cfg = load()
+    cfg.update(headless=True, matrix='chromium')
+    cfg['devices'] = {
+        'desktop': {'width': 900, 'height': 600, 'dpr': 1, 'touch': False, 'mobile': False},
+        'mobile': {'width': 480, 'height': 600, 'dpr': 1, 'touch': True, 'mobile': True},
+    }
+    cfg['capture'].update(repeats=1, scroll_tiles=1, settle_ms=0, ready_selector='body')
+    cfg['axe']['enabled'] = False
+    cfg['sticky_regions'] = [dict(CONTRACT, devices=['desktop'], allow_partial=True, allow_controls=True)]
+    if find_chromium():
+        cfg['executables']['chromium'] = find_chromium()
+    validate(cfg)
+
+    responsive_doc = document(
+        style='@media (max-width:560px){#toolbar{position:static}}'
+    )
+
+    async def fixture(page, url, **kwargs):
+        await page.set_content(responsive_doc)
+        await page.evaluate('scrollTo(0,55)')
+
+    with patch.object(Page, 'goto', fixture):
+        root = asyncio.run(run(cfg, tmp_path))
+    verify_run(root)
+    report = json.loads((root / 'report.json').read_text())
+    assert report['gate']['exit_code'] == 0
+    obs = report['sticky_observations']
+    assert obs and all(o['cell'] == 'chromium-desktop' and o['state'] == 'active' for o in obs)

@@ -184,7 +184,9 @@ def validate(cfg: dict) -> dict:
     for s in cfg["suppressions"]:
         if not isinstance(s, dict):
             raise ValueError("suppression entry must be a mapping")
-        closed(s,{"rule","selector","route","reason","owner","expires"},"suppression")
+        closed(s,{"rule","selector","route","covering","reason","owner","expires"},"suppression")
+        if "covering" in s and (not isinstance(s["covering"], str) or not s["covering"].strip()):
+            raise ValueError("suppression covering must be a non-empty string")
         if not s.get("reason") or not s.get("owner") or not s.get("expires"):
             raise ValueError("suppressions need reason, owner and expiry")
         from datetime import date, datetime

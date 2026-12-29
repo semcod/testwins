@@ -58,3 +58,73 @@ def test_report_exposes_coverage_separately():
         {'state': 'active', 'stable': False, 'coverage': [{}]},
         {'state': 'invalid', 'stable': True, 'coverage': []}]})
     assert '2 stable text-range observations' in text and '1 unverified' in text
+
+
+@pytest.mark.parametrize('change', [
+    {'devices': []},
+    {'devices': ['unknown']},
+    {'devices': ['desktop', 'desktop']},
+    {'devices': 'desktop'},
+    {'allow_partial': 'yes'},
+    {'allow_controls': 1},
+])
+def test_invalid_sticky_opt_in_fields_rejected(change):
+    cfg = load()
+    cfg['sticky_regions'] = [dict(CONTRACT, **change)]
+    with pytest.raises(ValueError):
+        validate(cfg)
+
+
+def test_responsive_device_scoping_and_opt_in_partial_controls():
+    from testwins.sticky import assess_sticky_coverage
+    cfg = load()
+    contract = dict(CONTRACT, devices=['desktop'], allow_partial=True, allow_controls=True)
+    cfg['sticky_regions'] = [contract]
+    validate(cfg)
+    assert scoped_regions(cfg, {'kind': 'root'}, device='desktop') == [contract]
+    assert scoped_regions(cfg, {'kind': 'root'}, device='mobile') == []
+
+    snap = {
+        'scope': {'kind': 'root'},
+        'device': 'desktop',
+        'stable': True,
+        'texts': [
+            {'selector': '#old', 'rect': {'x': 0}, 'protectedFromSticky': False, 'protectedStickyCore': False},
+            {'selector': '#h2', 'rect': {'x': 0}, 'protectedFromSticky': True, 'protectedStickyCore': True},
+            {'selector': '#btn', 'rect': {'x': 0}, 'protectedFromSticky': True, 'protectedStickyCore': False},
+        ],
+        'nodes': [
+            {'selector': '#btn', 'interactive': True, 'focused': False, 'covering': ['#toolbar'], 'occluded': 3},
+        ],
+        'sticky_regions': [{
+            'id': 'toolbar',
+            'selector': '#toolbar',
+            'content': '#content',
+            'header': '#toolbar',
+            'state': 'active',
+            'coverage': [
+                {'text_index': 0, 'selector': '#old', 'rect': {'x': 0}, 'hit_samples': 5, 'partial': True},
+                {'text_index': 1, 'selector': '#h2', 'rect': {'x': 0}, 'hit_samples': 5, 'partial': True, 'from_control': True},
+                {'text_index': 2, 'selector': '#btn', 'rect': {'x': 0}, 'hit_samples': 5, 'partial': True, 'from_control': True},
+            ],
+            'control_coverage': [
+                {'node_index': 0, 'selector': '#btn', 'covering': ['#toolbar'], 'occluded': 3},
+            ],
+        }],
+    }
+    res = assess_sticky_coverage(snap, cfg)
+    assert res['partial_text_headers'] == {0: {'#toolbar'}, 2: {'#toolbar'}}
+    assert 1 not in res['partial_text_headers']
+    assert res['control_coverage'] == {'#btn': [{'covering': ['#toolbar'], 'occluded': 3}]}
+
+    # Without opt-in flags, partial and control coverage are ignored.
+    strict_cfg = load()
+    strict_cfg['sticky_regions'] = [dict(CONTRACT, devices=['desktop'])]
+    strict_res = assess_sticky_coverage(snap, strict_cfg)
+    assert strict_res['partial_text_headers'] == {}
+    assert strict_res['control_coverage'] == {}
+    assert strict_res['hidden_text'] == set()
+
+    # Mobile device skips the desktop-only contract without emitting TW-STICKY-CONTRACT.
+    mobile_res = assess_sticky_coverage({'scope': {'kind': 'root'}, 'device': 'mobile'}, cfg)
+    assert mobile_res['findings'] == []
