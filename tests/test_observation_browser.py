@@ -162,6 +162,28 @@ def test_freeze_animations_falls_back_gracefully_under_strict_csp(tmp_path):
         assert report['coverage']['state'] == 'complete'
         assert report['coverage']['observed_cells'] == 1
         assert report['summary']['confirmed'] == 0
+        assert report['cells'][0]['screenshot_only_freezes'] == [{'scene': 'fixture', 'repeat': 1}]
+        assert report['snapshots'][0]['stable']
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+def test_freeze_animations_propagates_non_style_csp_playwright_error(tmp_path):
+    from playwright.async_api import Error as PlaywrightError
+
+    cfg = config()
+    cfg['capture']['freeze_animations'] = True
+
+    async def fixture(page, url, **kwargs):
+        await page.set_content('<!doctype html><main>Plain page</main>')
+
+    async def broken_style(page, **kwargs):
+        raise PlaywrightError('Target closed')
+
+    with patch.object(Page, 'goto', fixture), patch.object(Page, 'add_style_tag', broken_style):
+        root = asyncio.run(run(cfg, tmp_path))
+    report = json.loads((root / 'report.json').read_text())
+    assert report['coverage']['state'] == 'incomplete'
+    assert report['cells'][0]['errors']
+    assert 'screenshot_only_freezes' not in report['cells'][0]
