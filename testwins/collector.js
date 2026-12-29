@@ -12,7 +12,7 @@
   const parent = el => el.parentElement || (el.getRootNode() instanceof ShadowRoot ? el.getRootNode().host : null);
   const contains = (a,b) => {for(let e=b;e;e=parent(e)) if(e===a) return true; return false;};
   const pathCache = new WeakMap();
-  const observedElements = new Map(), hitElements = new WeakMap(), textElements = [];
+  const observedElements = new Map(), nodeIndexByEl = new Map(), hitElements = new WeakMap(), textElements = [];
   // A percentage inset whose opposite sides meet has no painted area, even
   // though DOM Range still returns text rectangles (common for live regions).
   // Only prove this for simple percentages/zero. Partial or unsupported shapes
@@ -179,6 +179,7 @@
       }
       if(el.localName==='canvas'&&visibleRect.width>0&&visibleRect.height>0)
         gaps.push({kind:'canvas',selector,reason:'Canvas contents require screenshot interpretation or explicit UI assertions.'});
+      nodeIndexByEl.set(el,nodes.length);
       nodes.push(n);
       if(fullyClipped&&n.focused&&!n.disabled&&!n.inert)
         gaps.push({kind:'focused_clipped_control',selector,reason:'Focused content has an empty CSS clip path; visual focus cannot be observed.'});
@@ -216,10 +217,13 @@
           graphics.push({selector,ancestors,tag:el.localName,kind:gKind,signature:gSig,rect:r,visibleRect});
         }
       }
-      let protectedFromSticky=fragmentTarget!==null&&contains(fragmentTarget,el);
+      let protectedStickyCore=fragmentTarget!==null&&contains(fragmentTarget,el);
+      let protectedFromSticky=protectedStickyCore;
       for(let e=el;e;e=parent(e)){
-        if(e.matches('h1,h2,h3,h4,h5,h6,[role=heading],button,a,input,select,textarea,summary,label,[role=button],[role=link],[role=checkbox],[role=tab],[role=menuitem],[tabindex],[contenteditable],:target,:focus')){
-          protectedFromSticky=true;break;
+        if(e.matches('h1,h2,h3,h4,h5,h6,[role=heading],:target,:focus')){
+          protectedStickyCore=true;protectedFromSticky=true;
+        }else if(e.matches('button,a,input,select,textarea,summary,label,[role=button],[role=link],[role=checkbox],[role=tab],[role=menuitem],[tabindex],[contenteditable]')){
+          protectedFromSticky=true;
         }
       }
       // Direct text nodes only: parent/child DOM rectangles are not mistaken for text collisions.
@@ -252,7 +256,7 @@
             if(scrollableX && scrollableY)break;
           }
           textElements.push(el);
-          texts.push({selector,ancestors,rect:rr,visibleRect:vr,text:child.textContent.trim().slice(0,160),protectedFromSticky,
+          texts.push({selector,ancestors,rect:rr,visibleRect:vr,text:child.textContent.trim().slice(0,160),protectedFromSticky,protectedStickyCore,
             inert:n.inert,ariaHidden:n.ariaHiddenAncestor,
             intentional: intentional||cs.textOverflow==='ellipsis'||parseInt(cs.webkitLineClamp)>0,
             // Clip by viewport is navigation, not a defect. Only local CSS clipping is evaluated below.
@@ -275,7 +279,7 @@
   }
   const sticky_regions=(opts.sticky_regions||[]).map(contract=>{
     const result={id:contract.id,selector:contract.selector,content:contract.content,
-      state:'invalid',errors:[],header:null,rect:null,coverage:[]};
+      state:'invalid',errors:[],header:null,rect:null,coverage:[],control_coverage:[]};
     const unique=selector=>{const matches=document.querySelectorAll(selector);
       if(matches.length!==1)throw new Error('Sticky selectors must each match exactly one element');
       return matches[0];};
@@ -307,29 +311,54 @@
       if(scrollY<=0||Math.abs(r.y-(parseFloat(cs.top)-oy))>1)return result;
       if(!inside(r,n.visibleRect))throw new Error('The sticky header is not fully visible');
       result.state='active';
-      // Only whole text ranges covered by this opaque rectangle are eligible.
-      // Headings, fragment targets and interactive/focused ancestors always remain checked.
-      for(let index=0;index<texts.length;index++){
-        const text=texts[index],owner=textElements[index];
-        if(text.protectedFromSticky||!contains(content,owner)||contains(header,owner)||!inside(text.rect,r))continue;
-        let ordinaryFlow=true;
-        for(let e=owner;e;e=parent(e)){
+      const allowPartial=contract.allow_partial===true;
+      const allowControls=contract.allow_controls===true;
+      const isOrdinaryFlow=el=>{
+        for(let e=el;e;e=parent(e)){
           const style=getComputedStyle(e);
           if(['absolute','fixed','sticky'].includes(style.position)||style.transform!=='none'
-              ||['translate','rotate','scale'].some(k=>style[k]&&style[k]!=='none'))ordinaryFlow=false;
+              ||['translate','rotate','scale'].some(k=>style[k]&&style[k]!=='none'))return false;
           if(e===content)break;
         }
-        if(!ordinaryFlow)continue;
-        const tr=text.rect;
+        return true;
+      };
+      // Headings, fragment targets and focused elements always remain checked.
+      // Partial coverage and control text require explicit contract opt-in.
+      for(let index=0;index<texts.length;index++){
+        const text=texts[index],owner=textElements[index];
+        if(text.protectedStickyCore||(!allowControls&&text.protectedFromSticky))continue;
+        if(!contains(content,owner)||contains(header,owner))continue;
+        const full=inside(text.rect,r);
+        const ownerNode=observedElements.get(owner);
+        const ov=full?text.rect:intersect(intersect(text.rect,r),ownerNode?ownerNode.visibleRect:text.rect);
+        if(!full&&(!allowPartial||ov.width<=0||ov.height<=0))continue;
+        if(!isOrdinaryFlow(owner))continue;
         const samples=[[.5,.5],[.02,.02],[.98,.02],[.02,.98],[.98,.98]];
         if(samples.every(([fx,fy])=>{
-          const x=tr.x+tr.width*fx,y=tr.y+tr.height*fy,top=hit(x,y);
+          const x=ov.x+ov.width*fx,y=ov.y+ov.height*fy,top=hit(x,y);
           const stack=document.elementsFromPoint(x+ox,y+oy),behind=stack.indexOf(owner);
           // An absent owner (e.g. pointer-events:none) cannot prove paint order.
           return top&&contains(header,top)&&behind>0&&stack.slice(0,behind).some(e=>contains(header,e));
-        }))result.coverage.push({text_index:index,selector:text.selector,rect:text.rect,hit_samples:5});
+        })){
+          const entry={text_index:index,selector:text.selector,rect:text.rect,hit_samples:5};
+          if(!full)entry.partial=true;
+          if(text.protectedFromSticky)entry.from_control=true;
+          result.coverage.push(entry);
+        }
       }
-    }catch(error){result.state='invalid';result.coverage=[];result.errors.push(error.name==='SyntaxError'?'Invalid CSS selector':error.message);}
+      if(allowControls){
+        for(const [el,nodeIndex] of nodeIndexByEl.entries()){
+          const node=nodes[nodeIndex];
+          if(!node.interactive||node.disabled||node.inert||node.focused||!node.occluded)continue;
+          if(!contains(content,el)||contains(header,el)||!isOrdinaryFlow(el))continue;
+          const hits=hitElements.get(el)||[];
+          if(hits.length===node.occluded&&hits.every(top=>contains(header,top))){
+            result.control_coverage.push({node_index:nodeIndex,selector:node.selector,
+              rect:node.visibleRect,covering:node.covering,occluded:node.occluded});
+          }
+        }
+      }
+    }catch(error){result.state='invalid';result.coverage=[];result.control_coverage=[];result.errors.push(error.name==='SyntaxError'?'Invalid CSS selector':error.message);}
     return result;
   });
   const overlays=(opts.overlays||[]).map(contract=>{

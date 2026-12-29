@@ -19,3 +19,38 @@ def test_expired_suppression_ignored():
     f={'rule':'TW-X','stage':'home','selectors':['#x']}
     rule={'rule':'TW-*','reason':'test','owner':'qa','expires':'2000-01-01'}
     assert suppression_for(f,[rule]) is None
+
+
+def test_suppression_covering_matches_only_when_all_covering_match():
+    rule = {
+        'rule': 'TW-CONTROL-OCCLUDED',
+        'covering': '#app-tabs*',
+        'reason': 'sticky bar',
+        'owner': 'qa',
+        'expires': '2099-01-01',
+    }
+    matched = {
+        'rule': 'TW-CONTROL-OCCLUDED',
+        'stage': 'home--scroll-1',
+        'selectors': ['button.month'],
+        'occurrences': [{'details': {'covering': ['#app-tabs-strip']}}],
+    }
+    assert suppression_for(matched, [rule]) is not None
+
+    # Extra non-matching covering element must NOT be suppressed.
+    mixed = {
+        'rule': 'TW-CONTROL-OCCLUDED',
+        'stage': 'home--scroll-1',
+        'selectors': ['button.month'],
+        'occurrences': [{'details': {'covering': ['#app-tabs-strip', '#modal']}}],
+    }
+    assert suppression_for(mixed, [rule]) is None
+
+    # Missing covering details must NOT match a covering rule.
+    no_cov = {
+        'rule': 'TW-CONTROL-OCCLUDED',
+        'stage': 'home--scroll-1',
+        'selectors': ['button.month'],
+        'occurrences': [{'details': {}}],
+    }
+    assert suppression_for(no_cov, [rule]) is None

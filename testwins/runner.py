@@ -59,11 +59,11 @@ async def guard(context, cfg: dict, blocked: set[str] | None = None) -> None:
         await context.route_web_socket("**/*",ws_handler)
 
 
-async def collect(page, cdp, cfg: dict) -> dict:
+async def collect(page, cdp, cfg: dict, *, device_name: str | None = None) -> dict:
     opts=dict(cfg["capture"]);opts["alignment"]=cfg["rules"]["alignment"];opts["capture_viewport"]=page.viewport_size;opts["overlays"]=cfg.get("overlays",[])
     opts['frame_targets'] = cfg.get('frames', [])
     from .sticky import scoped_regions
-    opts['sticky_regions'] = scoped_regions(cfg, page.scope if hasattr(page, 'scope') else {'kind': 'root'})
+    opts['sticky_regions'] = scoped_regions(cfg, page.scope if hasattr(page, 'scope') else {'kind': 'root'}, device=device_name)
     if cdp:
         response=await cdp.send("Runtime.evaluate",{"expression":"("+COLLECTOR+")("+json.dumps(opts)+")",
                                "returnByValue":True,"awaitPromise":True})
@@ -73,20 +73,22 @@ async def collect(page, cdp, cfg: dict) -> dict:
     else:
         data = await page.evaluate(COLLECTOR,opts)
     data['scope'] = page.scope if hasattr(page, 'scope') else {'kind': 'root', 'coordinates': 'viewport-css'}
+    if device_name is not None:
+        data['device'] = device_name
     return data
 
 
-async def capture_observation(page, cdp, cfg: dict, *, retries=1, repeat_gap_s=0):
+async def capture_observation(page, cdp, cfg: dict, *, retries=1, repeat_gap_s=0, device_name: str | None = None):
     """Bound each image with fresh observations; retain the final attempt's DOM."""
     for attempt in range(retries + 1):
         if attempt:
             await asyncio.sleep(0.2)
-        before = await collect(page, cdp, cfg)
+        before = await collect(page, cdp, cfg, device_name=device_name)
         if repeat_gap_s:
             await asyncio.sleep(repeat_gap_s)
         png = await page.screenshot(type='png', full_page=False, scale='css',
                                    animations='disabled' if cfg['capture']['freeze_animations'] else 'allow')
-        snapshot = await collect(page, cdp, cfg)
+        snapshot = await collect(page, cdp, cfg, device_name=device_name)
         stability = assess_stability(before, snapshot)
         snapshot['stability'] = dict(stability, attempts=attempt + 1)
         snapshot['stable'] = stability['layout'] and stability['state']
@@ -273,7 +275,7 @@ async def run(cfg: dict, output: Path) -> Path:
                 frame_gaps.append({'kind':'frame_unavailable','frame_id':frame_id,'code':reason_code(exc),
                                    'reason':'Selected frame could not be safely observed (origin, privacy, geometry or document boundary).',
                                    'exception_type':type(exc).__name__})
-        png,s=await capture_observation(page,cdp,cfg)
+        png,s=await capture_observation(page,cdp,cfg,device_name=dname)
         if hasattr(page, 'scope'):
             for gap in s['gaps']:
                 if gap['kind'] == 'iframe': gap['kind'] = 'frame_nested'

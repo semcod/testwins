@@ -75,3 +75,19 @@ def test_validate_normalizes_date_and_rejects_datetime_or_non_date_expires():
         ]
         with pytest.raises(ValueError, match="ISO date"):
             validate(invalid)
+
+
+def test_suppression_covering_validation():
+    cfg = copy.deepcopy(DEFAULT)
+    cfg["suppressions"] = [
+        {"rule": "TW-CONTROL-OCCLUDED", "covering": "#app-tabs*", "reason": "sticky", "owner": "qa", "expires": "2027-06-30"}
+    ]
+    assert validate(cfg)["suppressions"][0]["covering"] == "#app-tabs*"
+
+    for bad in ("", "   ", 123, None, ["#app-tabs"]):
+        invalid = copy.deepcopy(DEFAULT)
+        invalid["suppressions"] = [
+            {"rule": "TW-CONTROL-OCCLUDED", "covering": bad, "reason": "sticky", "owner": "qa", "expires": "2027-06-30"}
+        ]
+        with pytest.raises(ValueError, match="covering"):
+            validate(invalid)
