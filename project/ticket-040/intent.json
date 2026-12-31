@@ -1,0 +1,81 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-040",
+  "summary": "Add the error catalog index and the audit process contract",
+  "workstream": "governance",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-040/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    ".governance/poa.json",
+    "errors/README.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "383c9fe64670c20d5bab3c8c93052433fb1cccf4",
+    "targetBranch": "main",
+    "outcome": "The repository has the error catalog index and the process contract that its declared standards require.",
+    "nonGoals": [
+      "Change the TestWins program",
+      "Emit new error codes"
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Index the existing runbooks and describe the existing run, verify and gate commands. Mark codes that the program does not emit yet.",
+      "components": [
+        {
+          "name": "standard-documents",
+          "paths": [
+            "errors/README.md",
+            ".governance/poa.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "wellman check"
+        ],
+        "evidence": "GOV-LOGS-MISSING is gone; every runbook is listed."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "wellman check"
+        ],
+        "evidence": "GOV-POA-MISSING is gone; the contract validates against the published poa.process/v1 schema."
+      }
+    ]
+  }
+}
